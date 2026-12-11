@@ -189,9 +189,6 @@ Values are ROC-AUC per trace, and per bag of 10 or 50 traces. A bag's traces com
 condition, and its score is their mean logit. Each auxin bag has an untreated counterpart made of the matched
 partners. Each split seed changes both the split and the initialisation.
 
-A full write-up of every model, with how it works, why it was tried and why it ranks where it does, is in
-[`report/Chromatin2Disease_Model_Report.pdf`](report/Chromatin2Disease_Model_Report.pdf).
-
 **Final results** (test trace ROC-AUC; seeds 3 and 4 and the held-out replicates were run once, after selection was
 frozen)
 
@@ -203,7 +200,7 @@ frozen)
 | augmented geo GNN (`experiments/pretrain`) | 0.702 / 0.700 / 0.687 | 0.731 / 0.686 | 0.701 | | — / — / 0.583 |
 | local-frame GNN (`experiments/geometry`) | 0.698 / 0.683 / 0.684 | 0.736 / 0.698 | 0.700 | | — / — / 0.585 |
 | contact LR | 0.701 / 0.692 / 0.693 | 0.707 / 0.700 | 0.699 | 0.938 | 0.659 / 0.633 / **0.598** |
-| pair transformer | 0.666 / 0.667 / 0.670 | 0.676 / 0.663 | 0.668 | | — / — / 0.573 |
+| pair transformer | 0.666 / 0.667 / 0.670 | 0.676 / 0.663 | 0.669 | | — / — / 0.573 |
 | Interpretable pairwise GNN, faithful re-run (`experiments/interpretable`) | 0.681 / 0.662 / 0.658 | 0.695 / 0.684 | 0.676 | 0.919 | 0.629 / 0.627 / 0.590 |
 
 Paired bootstrap against the interpretable model on the same splits, with 95% intervals:
