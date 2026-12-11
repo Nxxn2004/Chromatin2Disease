@@ -34,7 +34,7 @@ Files land in `data/<replicate>_<condition>.csv` (for example `data/rep1_untreat
 | rep3 | 4DNEXMW5AM74 / 4DNFID7HZ8LX | 4DNEXERBJAP8 / 4DNFI4VLY3WU |
 
 The replicate numbers are inferred from shared imaging runs, not taken from 4DN metadata.
-The interpretable-model project (our companion project) uses the
+The [interpretable-model project](interpretable_gnn/) (our companion project) uses the
 same six files (identical SHA-256) and groups them the same way. Their runs 1, 2 and 3 are our rep2, rep1 and rep3.
 Coordinates are in nm.
 
