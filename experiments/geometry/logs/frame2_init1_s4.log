@@ -1,0 +1,35 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+train: 8040 traces -> 3189 pairs, mean 43.1 shared loci, mean 137 contacts
+val: 1724 traces -> 664 pairs, mean 42.7 shared loci, mean 133 contacts
+test: 1724 traces -> 662 pairs, mean 42.5 shared loci, mean 131 contacts
+  init seed 4001 epoch  1 val 0.6126 (22s)
+  init seed 4001 epoch  2 val 0.6279 (22s)
+  init seed 4001 epoch  3 val 0.6683 (21s)
+  init seed 4001 epoch  4 val 0.6801 (22s)
+  init seed 4001 epoch  5 val 0.6854 (23s)
+  init seed 4001 epoch  6 val 0.6989 (20s)
+  init seed 4001 epoch  7 val 0.7008 (19s)
+  init seed 4001 epoch  8 val 0.6967 (23s)
+  init seed 4001 epoch  9 val 0.7027 (21s)
+  init seed 4001 epoch 10 val 0.7058 (23s)
+  init seed 4001 epoch 11 val 0.7083 (22s)
+  init seed 4001 epoch 12 val 0.7015 (26s)
+  init seed 4001 epoch 13 val 0.7069 (21s)
+  init seed 4001 epoch 14 val 0.6989 (18s)
+  init seed 4001 epoch 15 val 0.7100 (20s)
+  init seed 4001 epoch 16 val 0.6989 (20s)
+  init seed 4001 epoch 17 val 0.6858 (13s)
+  init seed 4001 epoch 18 val 0.6918 (15s)
+  init seed 4001 epoch 19 val 0.6843 (20s)
+  init seed 4001 epoch 20 val 0.6898 (24s)
+  init seed 4001 epoch 21 val 0.6876 (22s)
+  init seed 4001 epoch 22 val 0.6758 (30s)
+  init seed 4001 epoch 23 val 0.6730 (27s)
+  init seed 4001 epoch 24 val 0.6769 (27s)
+  init seed 4001 epoch 25 val 0.6784 (22s)
+init 1: train 0.8824  val 0.7100  test 0.6821
+train trace_auc 0.882  bag10_auc 1.000  bag10_correct 631  bag10_total 636  bag50_auc 1.000  bag50_correct 124  bag50_total 124
+val   trace_auc 0.710  bag10_auc 0.945  bag10_correct 112  bag10_total 130  bag50_auc 1.000  bag50_correct 24  bag50_total 24
+test  trace_auc 0.682  bag10_auc 0.925  bag10_correct 106  bag10_total 128  bag50_auc 1.000  bag50_correct 22  bag50_total 22
+{"tag": "frame2_init1", "seed": 4, "minutes": 9.3, "train": 0.8824, "val": 0.71, "test": 0.6821, "best_epochs": [15]}

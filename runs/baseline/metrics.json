@@ -1,0 +1,92 @@
+{
+  "distance": {
+    "C": 0.0005,
+    "train": {
+      "trace_auc": 0.8111465172387752,
+      "bag10_auc": 0.997725564653297,
+      "bag10_correct": 618,
+      "bag10_total": 636,
+      "bag50_auc": 1.0,
+      "bag50_correct": 124,
+      "bag50_total": 124
+    },
+    "val": {
+      "trace_auc": 0.6303099173553719,
+      "bag10_auc": 0.835693359375,
+      "bag10_correct": 95,
+      "bag10_total": 128,
+      "bag50_auc": 0.9504132231404958,
+      "bag50_correct": 19,
+      "bag50_total": 22
+    },
+    "test": {
+      "trace_auc": 0.6307133655102336,
+      "bag10_auc": 0.8369140625,
+      "bag10_correct": 99,
+      "bag10_total": 128,
+      "bag50_auc": 0.9834710743801652,
+      "bag50_correct": 19,
+      "bag50_total": 22
+    }
+  },
+  "contact": {
+    "C": 0.0001,
+    "train": {
+      "trace_auc": 0.7905389658964255,
+      "bag10_auc": 0.9915648115185316,
+      "bag10_correct": 607,
+      "bag10_total": 636,
+      "bag50_auc": 1.0,
+      "bag50_correct": 123,
+      "bag50_total": 124
+    },
+    "val": {
+      "trace_auc": 0.7124334251606979,
+      "bag10_auc": 0.947021484375,
+      "bag10_correct": 112,
+      "bag10_total": 128,
+      "bag50_auc": 1.0,
+      "bag50_correct": 21,
+      "bag50_total": 22
+    },
+    "test": {
+      "trace_auc": 0.7014329910001451,
+      "bag10_auc": 0.93701171875,
+      "bag10_correct": 113,
+      "bag10_total": 128,
+      "bag50_auc": 1.0,
+      "bag50_correct": 22,
+      "bag50_total": 22
+    }
+  },
+  "mask": {
+    "C": 1.0,
+    "train": {
+      "trace_auc": 0.5,
+      "bag10_auc": 0.5,
+      "bag10_correct": 318,
+      "bag10_total": 636,
+      "bag50_auc": 0.5,
+      "bag50_correct": 62,
+      "bag50_total": 124
+    },
+    "val": {
+      "trace_auc": 0.5,
+      "bag10_auc": 0.5,
+      "bag10_correct": 64,
+      "bag10_total": 128,
+      "bag50_auc": 0.5,
+      "bag50_correct": 11,
+      "bag50_total": 22
+    },
+    "test": {
+      "trace_auc": 0.5,
+      "bag10_auc": 0.5,
+      "bag10_correct": 64,
+      "bag10_total": 128,
+      "bag50_auc": 0.5,
+      "bag50_correct": 11,
+      "bag50_total": 22
+    }
+  }
+}

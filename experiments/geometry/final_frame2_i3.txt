@@ -1,0 +1,10 @@
+== seed 0
+vs contact LR:  test trace AUC  A 0.698  B 0.701  A - B -0.003 (95% CI -0.025 to +0.019)
+== seed 1
+vs contact LR:  test trace AUC  A 0.683  B 0.692  A - B -0.009 (95% CI -0.033 to +0.013)
+== seed 2
+vs contact LR:  test trace AUC  A 0.684  B 0.693  A - B -0.009 (95% CI -0.032 to +0.014)
+== seed 3
+vs contact LR:  test trace AUC  A 0.736  B 0.707  A - B +0.029 (95% CI +0.009 to +0.050)
+== seed 4
+vs contact LR:  test trace AUC  A 0.698  B 0.700  A - B -0.002 (95% CI -0.027 to +0.021)

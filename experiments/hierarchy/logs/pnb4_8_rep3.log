@@ -1,0 +1,26 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+train: 7834 traces -> 3359 pairs, mean 44.0 shared loci, mean 143 contacts
+val: 1383 traces -> 583 pairs, mean 43.3 shared loci, mean 137 contacts
+test: 2271 traces -> 625 pairs, mean 38.2 shared loci, mean 102 contacts
+pnb4_8 rep3 {"hidden": 32, "seg_layers": 0, "dom_layers": 1, "pool": "win", "win": 8, "K": null, "tau": 1.0, "pool_init": "win", "rel_cut": [150.0, 238.0, 400.0], "chain": true, "dom_rel_cut": [150.0, 238.0, 400.0], "dom_mode": "gcn", "dpair": false, "dpair_l2": 0.01, "seg_readout": true, "dom_readout": true, "dropout": 0.3, "in_drop": 0.1, "lr": 0.001, "wd": 0.01, "batch": 64, "epochs": 60, "patience": 10, "ent": 0.0, "smooth": 0.0, "levels": 1, "unet": false, "contact_rows": false, "vnode": false, "ins_w": 5, "inits": 1, "block": false, "block_readout": true, "branches": [{"pool": "win", "win": 4, "block": true, "dom_mode": "edge"}, {"pool": "win", "win": 8, "block": true, "dom_mode": "edge"}], "aux": 0.0, "stride": null, "node_drop": 0.0, "ema": 0.0, "jitter": 0.0, "init_offset": 0, "blk_ch": ["s238"], "pos_emb": true, "edge_upd": false}
+  ep  1 loss 0.6744 val 0.6521 (8.3s)
+  ep  2 loss 0.6490 val 0.6676 (9.3s)
+  ep  3 loss 0.5800 val 0.7056 (8.4s)
+  ep  4 loss 0.6046 val 0.7190 (7.9s)
+  ep  5 loss 0.5628 val 0.7215 (7.9s)
+  ep  6 loss 0.5495 val 0.7209 (8.3s)
+  ep  7 loss 0.5451 val 0.7213 (7.8s)
+  ep  8 loss 0.5528 val 0.7227 (8.1s)
+  ep  9 loss 0.5873 val 0.7261 (8.1s)
+  ep 10 loss 0.6024 val 0.7229 (8.5s)
+  ep 11 loss 0.6172 val 0.7221 (6.4s)
+  ep 12 loss 0.4976 val 0.7143 (7.7s)
+  ep 13 loss 0.5775 val 0.7174 (8.0s)
+  ep 14 loss 0.5635 val 0.7150 (8.1s)
+  ep 15 loss 0.5751 val 0.7119 (7.8s)
+  ep 16 loss 0.4117 val 0.7178 (7.5s)
+  ep 17 loss 0.6470 val 0.7089 (8.1s)
+  ep 18 loss 0.5447 val 0.7069 (9.3s)
+  ep 19 loss 0.4776 val 0.7111 (7.8s)
+RESULT pnb4_8 rep3 train 0.7878 val 0.7261 epochs [9] 166s

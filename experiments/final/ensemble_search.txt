@@ -1,0 +1,12 @@
+Ensemble candidates (equal weights, each member z-scored by its own val logits). Selection: mean val over seeds 0-2.
+lr+hier+pair                             val012 0.7170 test 0.711 0.713 0.712 0.722 0.711 | mean012 0.712 mean34 0.717 | bag10 0.953
+hier+hyb+frame+aug+pair  (CHOSEN)        val012 0.7281 test 0.719 0.718 0.714 0.741 0.716 | mean012 0.717 mean34 0.728 | bag10 0.956
+lr+pair+hier+hyb+frame+aug               val012 0.7281 test 0.721 0.717 0.715 0.739 0.718 | mean012 0.718 mean34 0.728 | bag10 0.956
+lr+hier+frame+aug                        val012 0.7249 test 0.721 0.715 0.713 0.742 0.720 | mean012 0.716 mean34 0.731 | bag10 0.956
+lr+hier+hyb+frame+aug+pair+interp        val012 0.7273 test 0.721 0.714 0.711 0.738 0.719 | mean012 0.716 mean34 0.729 | bag10 0.956
+hier+frame+aug                           val012 0.7211 test 0.716 0.711 0.708 0.743 0.715 | mean012 0.712 mean34 0.729 | bag10 0.953
+hier+frame+aug+pair                      val012 0.7249 test 0.717 0.715 0.712 0.742 0.714 | mean012 0.715 mean34 0.728 | bag10 0.953
+lr+hier+frame+aug+pair                   val012 0.7265 test 0.720 0.717 0.714 0.741 0.718 | mean012 0.717 mean34 0.729 | bag10 0.955
+Members: lr=runs/baseline:contact, pair=runs/pair, hier=experiments/hierarchy pnb4_8, hyb=experiments/hybrid resid_sage_x5,
+frame=experiments/geometry frame2_i3, aug=experiments/pretrain augdrop3_tta8, interp=experiments/interpretable.
+Tie at 0.7281 between the all-GNN set and lr+pair+hier+hyb+frame+aug; the all-GNN set was chosen (simpler, GNN-only).

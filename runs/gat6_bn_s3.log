@@ -1,0 +1,39 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+train: 8040 traces -> 3186 pairs, mean 43.1 shared loci, mean 136 contacts
+val: 1724 traces -> 665 pairs, mean 42.6 shared loci, mean 131 contacts
+test: 1724 traces -> 668 pairs, mean 42.4 shared loci, mean 133 contacts
+epoch   1  loss 0.7426  val trace AUC 0.5668
+epoch   2  loss 0.7285  val trace AUC 0.5546
+epoch   3  loss 0.7585  val trace AUC 0.5589
+epoch   4  loss 0.6886  val trace AUC 0.5680
+epoch   5  loss 0.6923  val trace AUC 0.5588
+epoch   6  loss 0.8111  val trace AUC 0.5758
+epoch   7  loss 0.6873  val trace AUC 0.5718
+epoch   8  loss 0.6300  val trace AUC 0.5798
+epoch   9  loss 0.6196  val trace AUC 0.5825
+epoch  10  loss 0.5285  val trace AUC 0.6087
+epoch  11  loss 0.6935  val trace AUC 0.5984
+epoch  12  loss 0.7138  val trace AUC 0.6178
+epoch  13  loss 0.5624  val trace AUC 0.6099
+epoch  14  loss 0.5027  val trace AUC 0.6060
+epoch  15  loss 0.8144  val trace AUC 0.6186
+epoch  16  loss 0.5744  val trace AUC 0.6188
+epoch  17  loss 0.6788  val trace AUC 0.6170
+epoch  18  loss 0.5446  val trace AUC 0.6198
+epoch  19  loss 0.6468  val trace AUC 0.6149
+epoch  20  loss 0.7315  val trace AUC 0.6099
+epoch  21  loss 0.8513  val trace AUC 0.6069
+epoch  22  loss 0.9724  val trace AUC 0.6148
+epoch  23  loss 1.0808  val trace AUC 0.6180
+epoch  24  loss 0.5653  val trace AUC 0.6187
+epoch  25  loss 0.7169  val trace AUC 0.6165
+epoch  26  loss 0.4613  val trace AUC 0.6126
+epoch  27  loss 1.0158  val trace AUC 0.6108
+epoch  28  loss 0.7162  val trace AUC 0.6070
+epoch  29  loss 0.5096  val trace AUC 0.6091
+epoch  30  loss 0.7676  val trace AUC 0.6114
+train trace_auc 0.694  bag10_auc 0.942  bag10_correct 535  bag10_total 636  bag50_auc 1.000  bag50_correct 121  bag50_total 124
+val   trace_auc 0.620  bag10_auc 0.833  bag10_correct 102  bag10_total 132  bag50_auc 1.000  bag50_correct 21  bag50_total 24
+test  trace_auc 0.634  bag10_auc 0.861  bag10_correct 96  bag10_total 130  bag50_auc 1.000  bag50_correct 20  bag50_total 22
+saved to runs/gat6_bn_s3

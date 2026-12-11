@@ -1,0 +1,10 @@
+blk4|2||
+blk4|0|{"init_offset":7}|blk4_i7
+blk4|0|{"seg_layers":0}|blk4_noseg
+nb4|0|{"dom_layers":0}|nb4_d0
+nb4_attn|0||
+pnb4_8|0||
+nb4|1||
+pa48|0||
+nb4_attn|1||
+pnb4_8|1||

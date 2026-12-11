@@ -1,0 +1,45 @@
+# Task A: held-out replicate runs of the frozen finals (logs in experiments/final/logs)
+cd experiments/hybrid && $PY hybrid.py --name resid_sage_x5 --seed 0 --rep rep3 --mode resid --conv sage --inits 5 > ../final/logs/hybrid_rep3.log 2>&1
+cd experiments/geometry && for i in 0 1 2; do $PY run.py --config frame2 --seed 0 --rep rep3 --only-init $i > ../final/logs/geometry_init${i}_rep3.log 2>&1; done; $PY combine.py --config frame2 --seed 0 --k 3 --rep rep3 > ../final/logs/geometry_combine_rep3.log 2>&1
+$PY experiments/pretrain/finetune.py --seed 0 --rep rep3 --name augdrop3_tta8 --aug-drop 0.3 --tta 8 --save > experiments/final/logs/pretrain_rep3.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 0 --rep rep1 --save > ../final/logs/pnb4_8_rep1.log 2>&1
+$PY -m chromatin2disease.baseline --test-replicate rep1 --out experiments/final/baseline_rep1 > experiments/final/logs/baseline_rep1.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 0 --rep rep2 --save > ../final/logs/pnb4_8_rep2.log 2>&1
+$PY -m chromatin2disease.baseline --test-replicate rep2 --out experiments/final/baseline_rep2 > experiments/final/logs/baseline_rep2.log 2>&1
+# Task B: one-change ablations of pnb4_8 (same split seeds and init seeds 1000*seed)
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 0 --name abl_flat --hp '{"branches": null, "pool": "none"}' > ../final/logs/abl_flat_s0.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 1 --name abl_flat --hp '{"branches": null, "pool": "none"}' > ../final/logs/abl_flat_s1.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 2 --name abl_flat --hp '{"branches": null, "pool": "none"}' > ../final/logs/abl_flat_s2.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 0 --name abl_no_domlayer --hp '{"dom_layers": 0}' > ../final/logs/abl_no_domlayer_s0.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 1 --name abl_no_domlayer --hp '{"dom_layers": 0}' > ../final/logs/abl_no_domlayer_s1.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 2 --name abl_no_domlayer --hp '{"dom_layers": 0}' > ../final/logs/abl_no_domlayer_s2.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 0 --name abl_no_dom_readout --hp '{"dom_readout": false}' > ../final/logs/abl_no_dom_readout_s0.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 1 --name abl_no_dom_readout --hp '{"dom_readout": false}' > ../final/logs/abl_no_dom_readout_s1.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 2 --name abl_no_dom_readout --hp '{"dom_readout": false}' > ../final/logs/abl_no_dom_readout_s2.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 0 --name abl_no_seg_readout --hp '{"seg_readout": false}' > ../final/logs/abl_no_seg_readout_s0.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 1 --name abl_no_seg_readout --hp '{"seg_readout": false}' > ../final/logs/abl_no_seg_readout_s1.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 2 --name abl_no_seg_readout --hp '{"seg_readout": false}' > ../final/logs/abl_no_seg_readout_s2.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 0 --name abl_no_block_readout --hp '{"block_readout": false}' > ../final/logs/abl_no_block_readout_s0.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 1 --name abl_no_block_readout --hp '{"block_readout": false}' > ../final/logs/abl_no_block_readout_s1.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 2 --name abl_no_block_readout --hp '{"block_readout": false}' > ../final/logs/abl_no_block_readout_s2.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 0 --name abl_win8_only --hp '{"branches": [{"pool": "win", "win": 8, "block": true, "dom_mode": "edge"}]}' > ../final/logs/abl_win8_only_s0.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 1 --name abl_win8_only --hp '{"branches": [{"pool": "win", "win": 8, "block": true, "dom_mode": "edge"}]}' > ../final/logs/abl_win8_only_s1.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 2 --name abl_win8_only --hp '{"branches": [{"pool": "win", "win": 8, "block": true, "dom_mode": "edge"}]}' > ../final/logs/abl_win8_only_s2.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 0 --name abl_win4_16 --hp '{"branches": [{"pool": "win", "win": 4, "block": true, "dom_mode": "edge"}, {"pool": "win", "win": 16, "block": true, "dom_mode": "edge"}]}' > ../final/logs/abl_win4_16_s0.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 1 --name abl_win4_16 --hp '{"branches": [{"pool": "win", "win": 4, "block": true, "dom_mode": "edge"}, {"pool": "win", "win": 16, "block": true, "dom_mode": "edge"}]}' > ../final/logs/abl_win4_16_s1.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 2 --name abl_win4_16 --hp '{"branches": [{"pool": "win", "win": 4, "block": true, "dom_mode": "edge"}, {"pool": "win", "win": 16, "block": true, "dom_mode": "edge"}]}' > ../final/logs/abl_win4_16_s2.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 0 --name abl_cut238 --hp '{"dom_rel_cut": [238.0]}' > ../final/logs/abl_cut238_s0.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 1 --name abl_cut238 --hp '{"dom_rel_cut": [238.0]}' > ../final/logs/abl_cut238_s1.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 2 --name abl_cut238 --hp '{"dom_rel_cut": [238.0]}' > ../final/logs/abl_cut238_s2.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 0 --name abl_no_pos_emb --hp '{"pos_emb": false}' > ../final/logs/abl_no_pos_emb_s0.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 1 --name abl_no_pos_emb --hp '{"pos_emb": false}' > ../final/logs/abl_no_pos_emb_s1.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 2 --name abl_no_pos_emb --hp '{"pos_emb": false}' > ../final/logs/abl_no_pos_emb_s2.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 0 --name abl_no_seg_id --hp '{"seg_id": false}' > ../final/logs/abl_no_seg_id_s0.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 1 --name abl_no_seg_id --hp '{"seg_id": false}' > ../final/logs/abl_no_seg_id_s1.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 2 --name abl_no_seg_id --hp '{"seg_id": false}' > ../final/logs/abl_no_seg_id_s2.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 0 --name abl_no_geo --hp '{"use_geo": false}' > ../final/logs/abl_no_geo_s0.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 1 --name abl_no_geo --hp '{"use_geo": false}' > ../final/logs/abl_no_geo_s1.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 2 --name abl_no_geo --hp '{"use_geo": false}' > ../final/logs/abl_no_geo_s2.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 0 --name abl_no_dropout --hp '{"dropout": 0.0, "in_drop": 0.0}' > ../final/logs/abl_no_dropout_s0.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 1 --name abl_no_dropout --hp '{"dropout": 0.0, "in_drop": 0.0}' > ../final/logs/abl_no_dropout_s1.log 2>&1
+cd experiments/hierarchy && $PY run.py --config pnb4_8 --seed 2 --name abl_no_dropout --hp '{"dropout": 0.0, "in_drop": 0.0}' > ../final/logs/abl_no_dropout_s2.log 2>&1

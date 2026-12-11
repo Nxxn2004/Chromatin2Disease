@@ -1,0 +1,10 @@
+{
+  "cutoff": -8.358907699584961,
+  "source": "val bag10 (chromatin2disease.train.bags, seed 0)",
+  "test_bag10_correct_at_cutoff": 423,
+  "test_bag10_correct_at_0": 268,
+  "test_bag10_total": 536,
+  "test_bag50_correct_at_cutoff": 100,
+  "test_bag50_correct_at_0": 53,
+  "test_bag50_total": 106
+}

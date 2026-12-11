@@ -1,0 +1,42 @@
+=== s0
+--- vs baseline:contact
+test trace AUC  A 0.705  B 0.701  A - B +0.004 (95% CI -0.016 to +0.024)
+--- ens3h
+val   trace_auc 0.733  bag10_auc 0.965  bag10_correct 113  bag10_total 128  bag50_auc 1.000  bag50_correct 22  bag50_total 22
+test  trace_auc 0.711  bag10_auc 0.948  bag10_correct 112  bag10_total 128  bag50_auc 1.000  bag50_correct 22  bag50_total 22
+saved to experiments/hierarchy/ens/ens3h_s0
+=== s1
+--- vs baseline_s1:contact
+test trace AUC  A 0.714  B 0.692  A - B +0.021 (95% CI +0.003 to +0.039)
+--- ens3h
+val   trace_auc 0.714  bag10_auc 0.950  bag10_correct 114  bag10_total 130  bag50_auc 1.000  bag50_correct 24  bag50_total 24
+test  trace_auc 0.713  bag10_auc 0.958  bag10_correct 114  bag10_total 130  bag50_auc 1.000  bag50_correct 23  bag50_total 24
+saved to experiments/hierarchy/ens/ens3h_s1
+=== s2
+--- vs baseline_s2:contact
+test trace AUC  A 0.716  B 0.693  A - B +0.023 (95% CI +0.006 to +0.040)
+--- ens3h
+val   trace_auc 0.704  bag10_auc 0.948  bag10_correct 110  bag10_total 130  bag50_auc 0.986  bag50_correct 23  bag50_total 24
+test  trace_auc 0.712  bag10_auc 0.947  bag10_correct 107  bag10_total 128  bag50_auc 1.000  bag50_correct 22  bag50_total 22
+saved to experiments/hierarchy/ens/ens3h_s2
+=== s3
+--- vs baseline_s3:contact
+test trace AUC  A 0.721  B 0.707  A - B +0.014 (95% CI -0.002 to +0.031)
+--- ens3h
+val   trace_auc 0.710  bag10_auc 0.947  bag10_correct 112  bag10_total 132  bag50_auc 0.979  bag50_correct 22  bag50_total 24
+test  trace_auc 0.722  bag10_auc 0.961  bag10_correct 114  bag10_total 130  bag50_auc 1.000  bag50_correct 22  bag50_total 22
+saved to experiments/hierarchy/ens/ens3h_s3
+=== s4
+--- vs baseline_s4:contact
+test trace AUC  A 0.708  B 0.700  A - B +0.008 (95% CI -0.011 to +0.029)
+--- ens3h
+val   trace_auc 0.738  bag10_auc 0.966  bag10_correct 116  bag10_total 130  bag50_auc 1.000  bag50_correct 24  bag50_total 24
+test  trace_auc 0.711  bag10_auc 0.950  bag10_correct 110  bag10_total 128  bag50_auc 1.000  bag50_correct 22  bag50_total 22
+saved to experiments/hierarchy/ens/ens3h_s4
+=== rep3
+--- vs baseline_rep3:contact
+test trace AUC  A 0.587  B 0.598  A - B -0.011 (95% CI -0.036 to +0.015)
+--- ens3h
+val   trace_auc 0.735  bag10_auc 0.963  bag10_correct 97  bag10_total 114  bag50_auc 1.000  bag50_correct 20  bag50_total 20
+test  trace_auc 0.602  bag10_auc 0.782  bag10_correct 79  bag10_total 124  bag50_auc 0.965  bag50_correct 16  bag50_total 24
+saved to experiments/hierarchy/ens/ens3h_rep3

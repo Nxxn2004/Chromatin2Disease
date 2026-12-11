@@ -3,272 +3,342 @@ Predicting cell states via GNN-based classifier on chromatin-tracing data. This 
 
 ## Background
 
-Inside the nucleus, DNA and its packaging histone proteins form chromatin, which folds into loops
-and domains that help decide which genes are switched on. Chromatin tracing images this folding directly in single
-cells. Methods such as [ORCA](https://doi.org/10.1038/s41586-019-1035-4) (optical reconstruction of chromatin architecture) label a run of consecutive genomic
-segments, here 8 kb or 30 kb each, image them one after another, and record the 3D position of every segment
-on every chromosome. Each traced chromosome is therefore a chain of 3D points, which differs strongly from cell to
-cell and maps naturally onto a graph.
+Chromatin, DNA wrapped around histone proteins, folds into loops and domains that help decide which genes are
+switched on. Chromatin tracing, for example [ORCA](https://doi.org/10.1038/s41586-019-1035-4), images this folding
+in single cells. It records the 3D position of each of a run of consecutive genomic segments, so every traced
+chromosome is a chain of 3D points that maps naturally onto a graph. The data come from the
+[4D Nucleome Data Portal](https://doi.org/10.1038/s41467-022-29697-4) in the FOF-CT format, whose core table has one
+imaged spot per row: its trace, its xyz and its genomic interval.
 
-The datasets used in this project come from the [4D Nucleome Data Portal](https://doi.org/10.1038/s41467-022-29697-4). The [4D Nucleome Program](https://commonfund.nih.gov/4DNucleome) studies cellular nucleus organization in 3D space and its temporal changes, hence the fourth dimension. The data portal hosts Hi-C, imaging and chromatin tracing data in standardized formats. Tracing data use the FISH-Omics Format for Chromatin Tracing (FOF-CT), whose core table lists one imaged spot information including its trace, 3D coordinates and genomic interval in each row.
+- **CTCF** marks chromatin-domain boundaries and stops cohesin from extruding loops further. Hafner et al. (2023,
+  *Mol Cell*, [doi](https://doi.org/10.1016/j.molcel.2023.04.008)) degraded CTCF with an auxin-inducible degron in
+  mouse embryonic stem cells and traced the *Hoxa* domain on chr6 in untreated and auxin-treated cells.
 
-This project will classify FOF-CT chromatin traces from two genomic perturbations:
+**The task:** auxin (label 1) against untreated (label 0) on the *Hoxa* domain, 73 segments of 30 kb
+(50.59–52.75 Mb).
 
-- **AXIN2**, which lies on human chromosome 17, is a negative regulator of Wnt/β-catenin signalling and thus acts as a tumor suppressor. Llimos et al. (2022) studied a
-common germline 5-bp insertion/deletion near AXIN2 that is associated with a lower risk of chronic lymphocytic
-leukemia (CLL), a form of blood cancer, which we will term the `leuk-protect` variant. The variant creates a binding site for the transcription factor MEF2, triggers a cluster of
-enhancers spanning more than 150 kb, mildly compacts the gene locus in 3D and raises AXIN2 expression. Chromatin traces of AXIN2 locus in lymphoblastoid cell lines, with and without the variant, are used in our `axin2` task.
-
-- **CTCF** is a DNA-binding protein that marks the boundaries of chromatin domains. It stops another ring-shaped protein complex called cohesin from extruding chromatin loops further, and such loops are anchored at CTCF sites. Hafner et al. (2023) tagged CTCF with
-an auxin-inducible degron (AID) in mouse embryonic stem cells, so that adding auxin removes CTCF proteins within
-hours. Chromatin traces around the *Sox2* (chromosome 3) and *Hoxa* (chromosome 6) domains in untreated and auxin-treated cells reveal that CTCF promotes chromatin loop stacking at the domain boundary. These tracing data are used in our `ctcf` task.
-
-Our project asks whether we can classify theses cell variants based only on given chromatin tracing data.
-
-## Overview
-
-Each traced chromosome is turned into a graph, with imaged DNA segments as nodes and the
-chromatin backbone plus 3D contacts as edges. A model based on Graph Attention Network then classifies the trace. Two tasks are supported, separately or jointly:
-
-| task | data | label 1 | label 0 | locus |
-|---|---|---|---|---|
-| `axin2` | Llimos et al. 2022, *Nat Commun* ([doi](https://doi.org/10.1038/s41467-022-29625-6)) | leukemia-protective variant (`leuk-protect`) | reference (`non-protect`) | AXIN2, chr17, 25 × 8 kb |
-| `ctcf` | Hafner et al. 2023, *Mol Cell* ([doi](https://doi.org/10.1016/j.molcel.2023.04.008)) | CTCF-AID + 4 h auxin (CTCF degraded) | CTCF-AID untreated | Sox2 domain chr3 (93 × 30 kb), Hoxa domain chr6 (73 × 30 kb) |
-
-## Setup
+## Setup and data
 
 ```bash
-conda env create -f environment.yml
-conda activate chromatin2disease
+conda env create -f environment.yml && conda activate chromatin2disease
+bash scripts/download_data.sh          # public 4DN S3 bucket, md5-checked, no AWS account needed
 ```
 
-## Data
+Files land in `data/<replicate>_<condition>.csv` (for example `data/rep1_untreated.csv`), and
+`metadata/ctcf_manifest.tsv` lists one row per 4DN file. The pipeline reads the six chr6 core tables:
 
-```
-data/                                                        # fetched by scripts/download_data.sh
-  axin2-data/<region>/<condition>/<experiment>/<file>.csv
-  ctcf-data/<region>/<condition>/<experiment>/<file>.csv
-metadata/
-  axin2_manifest.tsv    one row per 4DN file
-  ctcf_manifest.tsv
-```
+| replicate | untreated (experiment / file) | auxin (experiment / file) |
+|---|---|---|
+| rep1 | 4DNEX69R54RT / 4DNFIKVZTN9K | 4DNEXZFUSZYX / 4DNFIIOVHG1I |
+| rep2 | 4DNEXTZDK167 / 4DNFIZWUQTXF | 4DNEXGPCGGM9 / 4DNFIJYFR8FT |
+| rep3 | 4DNEXMW5AM74 / 4DNFID7HZ8LX | 4DNEXERBJAP8 / 4DNFI4VLY3WU |
 
-Both manifests share the same columns: `region`, `condition`, `label`, `label_name`, `replicate`, `set`,
-`experiment`, `file`, `file_type`, `md5`, `bytes`, `s3_key` and `description`. The loader in
-`chromatin2disease/sources.py` reads only the rows whose `file_type` is `core`, which hold the spot coordinates.
-
-The 4DN portal was unreachable, so both datasets are fetched the same way. The script reads each manifest, copies
-the files from the public 4DN S3 bucket with the AWS CLI, and checks every md5 sum against the manifest. No AWS
-account is needed. Files already present with the right md5 sum are skipped.
-
-```bash
-bash scripts/download_data.sh            # both datasets
-bash scripts/download_data.sh axin2      # ~7 MB into data/axin2-data/
-bash scripts/download_data.sh ctcf       # ~140 MB into data/ctcf-data/
-```
-
-**AXIN2 (Llimos et al., 2022)** has 4 core table files:
-
-| condition | chromosome | label | replicate | experiment | core table |
-|---|---|---|---|---|---|
-| leuk-protect | chr17 | 1 | rep1 | 4DNEXU2FYC2S | 4DNFIG51R1QG |
-| leuk-protect | chr17 | 1 | rep2 | 4DNEX4L5AR91 | 4DNFIIHHT16W |
-| non-protect | chr17 | 0 | rep1 | 4DNEX1MX8Y7L | 4DNFIZ37CGLR |
-| non-protect | chr17 | 0 | rep2 | 4DNEX5ICQCRY | 4DNFIXSTIVTW |
-
-**CTCF (Hafner et al., 2023)** has 12 core table files:
-
-| condition | chromosome | label | replicate | experiment | core table |
-|---|---|---|---|---|---|
-| auxin | chr3 | 1 | rep1 | 4DNEX5L4MPMG | 4DNFILD6TDR6 |
-| auxin | chr3 | 1 | rep2 | 4DNEXOLS8BYS | 4DNFIKXR227H |
-| auxin | chr3 | 1 | rep3 | 4DNEXJ215XWF | 4DNFIW3V9CRO |
-| untreated | chr3 | 0 | rep1 | 4DNEXZU2N5SB | 4DNFI2OG3IPB |
-| untreated | chr3 | 0 | rep2 | 4DNEX84R1VFO | 4DNFIU5X9MXT |
-| untreated | chr3 | 0 | rep3 | 4DNEXRMBZE8V | 4DNFIIQ8YIG4 |
-| auxin | chr6 | 1 | rep1 | 4DNEXZFUSZYX | 4DNFIIOVHG1I |
-| auxin | chr6 | 1 | rep2 | 4DNEXGPCGGM9 | 4DNFIJYFR8FT |
-| auxin | chr6 | 1 | rep3 | 4DNEXERBJAP8 | 4DNFI4VLY3WU |
-| untreated | chr6 | 0 | rep1 | 4DNEX69R54RT | 4DNFIKVZTN9K |
-| untreated | chr6 | 0 | rep2 | 4DNEXTZDK167 | 4DNFIZWUQTXF |
-| untreated | chr6 | 0 | rep3 | 4DNEXMW5AM74 | 4DNFID7HZ8LX |
-
-The CTCF replicate numbers are inferred, not official 4DN metadata. Each auxin file is paired with the untreated
-file from the same multiplexed imaging run.
-
-Coordinates in both datasets are inferred to be in nanometres.
-
-## Graph construction (`chromatin2disease/graphs.py`)
-
-* **Nodes** are the segments detected in one trace. Only segments imaged in every file of a locus are kept,
-  so a replicate-specific probe grid cannot act as a batch signature.
-* **Node features** are the genomic position in the locus (0 to 1) and the distance to the trace centroid. The
-  centred xyz coordinates are kept separately and randomly rotated during training. The model adds a learned
-  embedding of the segment identity.
-* **Edges** connect consecutive observed segments (the backbone) and any pair closer than the contact
-  threshold. As in Hafner et al., the threshold is the typical distance between genomically adjacent
-  segments. The median gives 251 nm on chr3 and 222 nm on chr6 for untreated cells, close to the
-  paper's 256 nm and 238 nm. Use `--contact-scale` to test other thresholds.
-* **Edges carry no features.** Distances enter the model only through the edge set and the node coordinates.
-* **Filters**: a trace needs at least 4 segments and at least 30% coverage. Spots more than 4 median radii of
-  gyration from the trace median are dropped as outliers. These are fixed defaults in `build_graphs`.
-
-## Model (`chromatin2disease/model.py`)
+The replicate numbers are inferred from shared imaging runs, not taken from 4DN metadata.
+The interpretable-model project (our companion project) uses the
+same six files (identical SHA-256) and groups them the same way. Their runs 1, 2 and 3 are our rep2, rep1 and rep3.
+Coordinates are in nm.
 
 
+## Pipeline
 
-```
-h_v^(k) = σ( MSG_self(h_v^(k-1)) + Σ_{u∈N(v)} α_vu MSG(h_u^(k-1)) ),   α from single-head GATConv
-h_G     = σ( Σ_v softmax_v(Linear(h_v^(n))) · MSG(h_v^(n)) )            virtual-node readout
-ŷ       = sigmoid(w_t^T h_G + b_t)                                        one head per task
-```
+**Visibility matching (`graphs.py`).** The microscope misses segments, and which ones it misses differs by
+condition. Before matching, a logistic regression on only *which* segments were detected scored a test ROC-AUC of
+0.595, so any model that knows segment identity could learn from the gaps. Following the interpretable-model project's control:
 
-The whole model is one short class. The node input is a linear encoding of the node features plus a
-learned embedding of the segment identity. Each layer is a single-head `GATConv` without edge features,
-added to a linear self-skip and passed through ELU. `--layers 1` gives the interpretable single-layer model,
-and `--layers 0` a no-message-passing baseline. Training uses a class-balanced BCE loss and AdamW, with early
-stopping on validation ROC-AUC.
+1. Keep the traces with at least 37 of the 73 segments detected (`--min-loci`). That leaves 11,488 traces, the same
+   number as the interpretable-model project.
+2. Split before matching. The random split is 70 / 15 / 15%, stratified by condition × replicate. With
+   `--test-replicate repN`, that replicate is the test set and 15% of the others is validation.
+3. Within each split and replicate, pair untreated with auxin traces by a Hungarian assignment. It maximises the
+   number of pairs sharing at least 37 segments, then the total overlap. Cut both traces to their shared
+   segments and drop unpaired traces.
 
-Two flags give simpler variants for comparison:
+Partners have identical node sets, so detected segments carry no label information. The mask-only control below
+scores exactly 0.500.
 
-* `--act {elu,leaky_relu,relu,sigmoid}` sets the non-linearity σ after each GAT layer. The readout keeps ELU.
-* `--no-attn-leaky` removes the LeakyReLU from the attention score, α_vu = softmax_u(a · [W h_v ‖ W h_u]).
-  The score is then linear, so the target node's term cancels in the softmax. A neighbour then gets the same
-  score whichever node attends to it, before normalisation over that node's neighbours.
+**Graphs.** The nodes are the shared segments. Each node has:
+* `x`, its genomic position (0–1);
+* `pos`, its centred xyz ÷ the training traces' median radius of gyration (419 nm);
+* `bin`, its segment index (0–72).
+
+Edges are contacts only, in both directions: closer than 238 nm (`--contact-nm`) and not grid neighbours.
+
+| split | matched pairs, train / val / test | mean shared segments / contacts, test |
+|---|---|---|
+| random | 3,191 / 660 / 664 | 42.8 / 134 |
+| rep3 held out | 3,359 / 583 / 625 | 38.2 / 102 |
+
+**Models.** Every model is trained on train and early-stopped or tuned on validation trace ROC-AUC. Test is
+scored once.
+
+* **Contact logistic regression** (`baseline.py`, `contact`). Each of the 2,628 segment pairs gets a soft contact,
+  σ((238 nm − d_ij) / 60 nm). A pair the trace lacks gets the training mean, which is the same for both partners.
+  The features are standardised on train, and the L2 logistic regression's C comes from a grid on validation; it
+  picks 1e-4 to 2e-4.
+  * `distance` is the same model on raw distances (training-median fill).
+  * `mask` is the leak control, on which segments are present.
+* **GNNs** (`model.py`, `train.py`).
+
+  ```
+  h_v^(0) = Linear([x_v ‖ p_v]) + Emb(bin_v)   default;  Linear(p_v) with --xyz-only
+          = MLP([x_v ‖ g_v]) + Emb(bin_v)      --geo: rotation-invariant node features g_v instead of xyz
+  h_v^(k) = σ( NORM( MSG_self(h_v) + AGG_{u∈N(v)} MSG(h_u) ) )      [+ h_v with --residual]
+  h_G     = ELU( Σ_v softmax_v(Linear(h_v)) · MSG(h_v) )
+  ŷ       = sigmoid( w·h_G + b  [+ mean_v ⟨w_{bin_v}, h_v⟩ with --seg-readout] )
+  ```
+
+  * AGG is a single-head `GATConv` (`--conv gat`) or GraphSAGE's mean aggregator (`--conv sage`).
+  * `features.py` computes 52 features per node from the trace's own distances. With missing-value flags that
+    makes 75 inputs, z-scored on training nodes. The features are:
+    * distances to segments ±1 and ±2;
+    * density within 150, 250 and 400 nm;
+    * bend angle;
+    * local and trace radius of gyration;
+    * contacts spanning the node;
+    * insulation between the 2–12 segments on either side;
+    * degree;
+    * random-walk return probabilities.
+  * NORM is `BatchNorm1d` (`--norm batch`) or none. σ is ELU.
+  * xyz is randomly rotated in training (`--no-rotation` keeps the microscope frame). `--geo` models are invariant,
+    so they are not rotated.
+* **Pair transformer** (`pairformer.py`, `--arch pair`). Each trace is laid on the 73-segment grid, masked to its
+  segments, so every segment pair is an edge.
+  * Each pair gets channels c_ij = Σ_k rbf_k(d_ij) W(i, j, k), with W = A + S[|i − j|] + U_i U_jᵀ C: a low-rank
+    distance-response curve for every segment pair.
+  * Two pre-LN attention layers (4 heads, width 64) use the channels as per-head attention biases.
+  * The readout joins gated node pooling with the mean over pairs of 8 more channels.
+* **Hierarchical block GNN** (`hiergnn.py`, `--arch hier`; the best single model, config `pnb4_8` of
+  `experiments/hierarchy`). There is no message passing between segments. Segments are grouped into fixed windows
+  of 4 and of 8 consecutive segments, in two parallel branches.
+
+  ```
+  h_i   = MLP(g_i) + Emb(i)                                     g_i: the 75 invariant features
+  Z_ij  = (σ((238 − d_ij)/59.5) − μ_ij) / s_ij                  μ, s from training traces
+  E_cd  = ELU(sym(MLP([vec Z_block(c,d) ; vec mask_block(c,d)]) + P_cd))   one edge per window pair
+  u_c   = Drop(ELU(LN(W_0 u_c^0 + mean_d E_cd ⊙ V u_d^0)))      one window layer; u_c^0 pools h over window c
+  ŷ     = sigmoid( w·Drop(ELU([mean_i h_i ; f_4 ; f_8])) + segment, window and block-edge linear readouts )
+  ```
+
+  Here f_w is that branch's pooled window and block-edge features. The ablations
+  (`experiments/final/ABLATIONS.md`) show that the block-edge readout (−0.031 test AUC without it) and the second
+  resolution (−0.012) carry the gain. The window message-passing layer, the geo features and segment identity add
+  nothing measurable.
+* **node2vec** (`node2vec.py`).
+  * Locus graph: built from the training traces' contact frequencies. Each segment keeps its 10 strongest
+    partners, 439 edges in all.
+  * Embedding: walks and a skip-gram give a 64-dimensional z_s per segment.
+  * Classifier: a trace is φ(G) = (1/|V|) Σ_{(i,j)∈E} z_i ⊙ z_j, scored by a logistic regression (C = 0.05).
+* **Hybrid residual GNN** (`experiments/hybrid`). logit = fixed contact-LR logit + a 2-layer GraphSAGE on the
+  invariant features, whose output layer starts at zero, so training starts from the LR. Training traces get
+  out-of-fold LR logits. Five initialisations are averaged.
+* **Local-frame GNN** (`experiments/geometry`). Two continuous-filter layers whose edge filter sees the 3D distance,
+  the genomic separation and 9 angles between the local chain frames of the two segments (rotation and mirror
+  invariant). Three initialisations are averaged.
+* **Augmented geo GNN** (`experiments/pretrain`). Two continuous-filter layers on the invariant features. Each epoch,
+  every matched training pair is re-cut to the same random subset of its shared segments; test logits average the
+  original and 7 such re-cuts.
+* **Ensemble** (`ensemble.py`). Each member's logits are z-scored with that member's own validation logits, then
+  averaged with equal weights. No labels are used, and nothing is fitted. The final model is a 5-GNN ensemble: the
+  hierarchical block GNN, the hybrid residual GNN, the local-frame GNN, the augmented geo GNN and the pair
+  transformer. It was chosen among candidate member sets on validation of seeds 0–2
+  (`experiments/final/ensemble_search.txt`).
 
 ## Usage
 
 ```bash
-# CTCF degraded vs untreated, both loci
-python -m chromatin2disease.train --dataset ctcf
-
-# leukemia-protective variant vs reference
-python -m chromatin2disease.train --dataset axin2
-
-# both tasks with one shared encoder
-python -m chromatin2disease.train --dataset all
-
-# single locus, single-layer interpretable model
-python -m chromatin2disease.train --dataset ctcf-chr6 --layers 1
-
-# simpler variants: ReLU after each layer, no LeakyReLU inside the attention score
-python -m chromatin2disease.train --dataset ctcf --act relu --no-attn-leaky
-
-# test on an imaging replicate never seen in training
-python -m chromatin2disease.train --dataset ctcf --split replicate --test-replicate rep3
-
-# non-graph reference: logistic regression on the pairwise distance map
-python -m chromatin2disease.baseline --dataset ctcf --out runs/baseline_ctcf
-
-# attention summaries per segment and class for a finished run
-python -m chromatin2disease.interpret runs/<run_dir>
-
+python -m chromatin2disease.baseline --out runs/baseline        # distance, contact and mask logistic regressions
+python -m chromatin2disease.train --out runs/gat                # 3-layer GAT (defaults)
+python -m chromatin2disease.train --conv sage --out runs/sage  # 3-layer GraphSAGE
+python -m chromatin2disease.train --geo --conv sage --layers 2 --norm batch --seg-readout \
+    --batch-size 32 --epochs 50 --patience 10 --out runs/geo_sage   # GraphSAGE on invariant features
+python -m chromatin2disease.train --arch pair --layers 2 --batch-size 32 --epochs 40 --patience 10 --out runs/pair
+python -m chromatin2disease.train --arch hier --out runs/hier   # hierarchical block GNN (pnb4_8 defaults)
+python -m chromatin2disease.node2vec --out runs/node2vec
+python -m chromatin2disease.ensemble experiments/hierarchy/runs/pnb4_8_s0 experiments/hybrid/runs/resid_sage_x5_s0 \
+    experiments/geometry/runs/frame2_i3_s0 experiments/pretrain/runs/augdrop3_tta8_s0 runs/pair --out runs/ensemble5
+python -m chromatin2disease.compare runs/hier runs/baseline:contact          # paired bootstrap of the test AUC gap
+python -m chromatin2disease.interpret runs/gat                  # readout attention per segment (GNN runs)
 pytest -q tests
 ```
 
-Each training run writes `config.json`, `best.pt`, `metrics.json` and `test_predictions.csv` to `runs/<name>/`.
-The baseline writes `config.json` and `metrics.json`. `interpret` adds `attention_<locus>.csv` and `.png` to a
-training run. Built graphs are cached in `cache/`, keyed by the input files (relative to the repo) and the contact
-scale, so delete `cache/` after changing `graphs.py`.
+Every training command accepts `--seed` (it sets the split and the weights) and `--test-replicate`.
+
+| flag | default | | flag | default |
+|---|---|---|---|---|
+| `--arch` (`gnn`, `pair`, `hier`) | `gnn` | | `--dropout` | 0.2 |
+| `--conv` (`gat`, `sage`) | `gat` | | `--batch-size` | 10 |
+| `--layers` | 3 | | `--lr` (AdamW, weight decay 1e-4) | 1e-3 |
+| `--hidden` | 64 | | `--epochs` / `--patience` | 60 / 12 |
+| `--norm` (`none`, `batch`) | `none` | | `--test-replicate` (`rep1`–`rep3`) | random split |
+| `--geo` / `--seg-readout` | off | | `--min-loci` | 37 |
+| `--residual`, `--xyz-only`, `--no-rotation` | off | | `--contact-nm` | 238 |
+| `--act` (`elu`, `none`), `--no-attn-leaky` | `elu`, on | | `--seed` (split and weights) | 0 |
+
+Flags that a model cannot use are rejected. For example, `--arch pair --geo` and `--xyz-only --geo` both stop with
+an error. `--arch hier` always uses the invariant features. Its defaults are those of `pnb4_8`: hidden 32, 1 window
+layer, dropout 0.3, batch 64, weight decay 1e-2, patience 10.
+
+Each run folder gets `config.json`, `metrics.json`, and `val_predictions.csv` and `test_predictions.csv` (one row
+per trace, with its logit). GNN runs also write `best.pt`. Parsed traces are cached in `cache/chr6_traces.pt`.
+`experiments/` keeps the code, runs, logs and a `NOTES.md` for the models trained outside the package (see the end of
+this README).
 
 ## Results
 
-All values are ROC-AUC per locus, from a single seed (0) on CPU. Each cell gives **train / val / test**, and the
-test value is the one to compare. Training uses the default flags unless a row says otherwise.
+Values are ROC-AUC per trace, and per bag of 10 or 50 traces. A bag's traces come from one replicate and one
+condition, and its score is their mean logit. Each auxin bag has an untreated counterpart made of the matched
+partners. Each split seed changes both the split and the initialisation.
 
-| flag | default | meaning |
-|---|---|---|
-| `--layers` | 3 | number of GAT layers (1 = interpretable model) |
-| `--hidden` | 64 | hidden size |
-| `--act` | `elu` | non-linearity after each GAT layer |
-| `--no-attn-leaky` | off | drop the LeakyReLU from the attention score |
-| `--dropout` | 0.2 | dropout after each layer and before the heads |
-| `--lr`, `--batch-size` | 1e-3, 64 | AdamW learning rate (weight decay 1e-4) and batch size |
-| `--epochs`, `--patience` | 60, 12 | maximum epochs, and early-stopping patience on mean validation ROC-AUC |
-| `--seed` | 0 | seed for the split and the weights |
+A full write-up of every model, with how it works, why it was tried and why it ranks where it does, is in
+[`report/Chromatin2Disease_Model_Report.pdf`](report/Chromatin2Disease_Model_Report.pdf).
 
-### Splits
+**Final results** (test trace ROC-AUC; seeds 3 and 4 and the held-out replicates were run once, after selection was
+frozen)
 
-| split | flags | how traces are divided |
-|---|---|---|
-| random | `--split random` (default) | stratified by task, locus and label into 70 / 15 / 15% train / val / test |
-| replicate, CTCF | `--split replicate --test-replicate rep3` | **rep3 is held out** as the test set. Train and val are drawn 85 / 15% from rep1 and rep2. |
-| replicate, AXIN2 | `--split replicate --test-replicate rep1` | **rep1 is held out** as the test set. Train and val are drawn 85 / 15% from rep2. |
+| model | seeds 0 / 1 / 2 | fresh 3 / 4 | mean 0–4 | bags of 10, mean | rep1 / rep2 / rep3 held out |
+|---|---|---|---|---|---|
+| **5-GNN ensemble** (final) | 0.719 / 0.718 / 0.714 | 0.741 / 0.716 | **0.722** | **0.956** | — / — / 0.597 |
+| hierarchical block GNN (`pnb4_8`) | 0.705 / 0.714 / 0.716 | 0.721 / 0.708 | 0.713 | 0.950 | **0.665** / **0.638** / 0.587 |
+| hybrid residual GNN (`experiments/hybrid`) | 0.708 / 0.707 / 0.707 | 0.718 / 0.703 | 0.708 | | — / — / 0.595 |
+| augmented geo GNN (`experiments/pretrain`) | 0.702 / 0.700 / 0.687 | 0.731 / 0.686 | 0.701 | | — / — / 0.583 |
+| local-frame GNN (`experiments/geometry`) | 0.698 / 0.683 / 0.684 | 0.736 / 0.698 | 0.700 | | — / — / 0.585 |
+| contact LR | 0.701 / 0.692 / 0.693 | 0.707 / 0.700 | 0.699 | 0.938 | 0.659 / 0.633 / **0.598** |
+| pair transformer | 0.666 / 0.667 / 0.670 | 0.676 / 0.663 | 0.668 | | — / — / 0.573 |
+| Interpretable pairwise GNN, faithful re-run (`experiments/interpretable`) | 0.681 / 0.662 / 0.658 | 0.695 / 0.684 | 0.676 | 0.919 | 0.629 / 0.627 / 0.590 |
 
-`--test-replicate` defaults to `rep2`, so always pass it with `--split replicate`. Graph counts per split:
+Paired bootstrap against the interpretable model on the same splits, with 95% intervals:
+* 5-GNN ensemble − interpretable model, single trace:
+  * seeds 0–4: +0.038, +0.056, +0.056, +0.046 and +0.032, every interval excluding 0;
+  * rep3: +0.007 (−0.016, +0.028).
+* Hierarchical block GNN − interpretable model on the other held-out replicates:
+  * rep1: +0.036 (+0.025, +0.048);
+  * rep2: +0.011 (−0.006, +0.028).
+* Bags of 10 on the held-out replicates:
+  * rep1 and rep2: 0.907 and 0.888 against 0.854 and 0.821;
+  * rep3: a tie, 0.753 against 0.755.
 
-| `--dataset` | trained on | split | train / val / test graphs |
-|---|---|---|---|
-| `ctcf` | CTCF chr3 + chr6, one CTCF head | random | 20,262 / 4,342 / 4,342 |
-| `axin2` | AXIN2 chr17, one AXIN2 head | random | 3,252 / 697 / 698 |
-| `all` | CTCF + AXIN2, shared encoder, one head per task | random | 23,515 / 5,039 / 5,039 |
-| `ctcf` | CTCF chr3 + chr6 | replicate, test rep3 | 15,820 / 2,792 / 10,334 |
-| `axin2` | AXIN2 chr17 | replicate, test rep1 | 3,243 / 573 / 831 |
+Dropping any one member of the 5-GNN ensemble costs 0.001–0.004 (`experiments/final/ABLATIONS.md`). On rep3 no
+model gets above 0.60, the contact LR included. Its split-half reliability of the auxin effect is 0.23, against 0.85
+for rep1 (`experiments/transfer/NOTES.md`).
 
-### Random split
+**Random split, seeds 0, 1 and 2**
 
-| model | command | CTCF chr3 | CTCF chr6 | AXIN2 |
+| model (`runs/…`, plus `_s1`, `_s2`) | val, mean | test: seed 0 / 1 / 2 | test, mean | bags of 10 / 50, test mean |
 |---|---|---|---|---|
-| distance-map logistic regression | `baseline --dataset ctcf` / `--dataset axin2` | 0.968 / 0.617 / 0.620 | 0.833 / 0.596 / 0.576 | 0.684 / 0.567 / 0.518 |
-| GAT, 1 layer | `train --dataset ctcf --layers 1` / `--dataset axin2 --layers 1` | 0.747 / 0.687 / 0.657 | 0.733 / 0.682 / 0.646 | 0.593 / 0.541 / 0.525 |
-| GAT, 3 layers | `train --dataset ctcf` / `--dataset axin2` | 0.792 / 0.698 / 0.676 | 0.785 / 0.673 / 0.652 | 0.708 / 0.566 / 0.538 |
-| GAT, 3 layers, joint | `train --dataset all` | 0.780 / 0.671 / **0.705** | 0.773 / 0.651 / **0.674** | 0.695 / 0.587 / **0.543** |
+| 5-GNN ensemble (`experiments/final`) | 0.728 | 0.719 / 0.718 / 0.714 | **0.717** | 0.950 / 1.000 |
+| hierarchical block GNN (`hier`) | 0.709 | 0.705 / 0.714 / 0.716 | 0.711 | 0.949 / 1.000 |
+| contact logistic regression (`baseline:contact`) | 0.701 | 0.701 / 0.692 / 0.693 | 0.696 | 0.939 / 0.997 |
+| invariant features + GraphSAGE (`geo_sage`) | 0.690 | 0.678 / 0.674 / 0.688 | 0.680 | 0.921 / 0.997 |
+| pair transformer (`pair`) | 0.676 | 0.666 / 0.667 / 0.670 | 0.668 | 0.902 / 0.986 |
+| node2vec + logistic regression (`node2vec`) | 0.634 | 0.631 / 0.645 / 0.605 | 0.627 | 0.856 / 0.981 |
+| distance logistic regression, C on val (`baseline:distance`) | 0.623 | 0.631 / 0.627 / 0.610 | 0.622 | 0.834 / 0.967 |
+| 3-layer GAT on xyz (`gat`) | 0.615 | 0.620 / 0.606 / 0.606 | 0.611 | 0.810 / 0.971 |
+| 3-layer GAT, no random rotation (`gat_norot`) | 0.607 | 0.598 / 0.615 / 0.571 | 0.595 | 0.761 / 0.936 |
+| distance logistic regression, C = 0.05 (`baseline_c005`, earlier baseline) | 0.580 | 0.587 / 0.603 / 0.557 | 0.582 | 0.734 / 0.946 |
+| mask-only logistic regression, leak control | 0.500 | 0.500 / 0.500 / 0.500 | 0.500 | 0.500 / 0.500 |
 
-### Replicate split (CTCF tests on rep3, AXIN2 tests on rep1)
+The table below gives paired bootstrap differences in test trace ROC-AUC (`compare.py`, 2,000 resamples of matched
+test pairs), with 95% intervals. Seeds 3 and 4 are the fresh splits.
 
-| model | command | CTCF chr3 | CTCF chr6 | AXIN2 |
+| comparison | seed 0 | seed 1 | seed 2 | seed 3 | seed 4 |
+|---|---|---|---|---|---|
+| 5-GNN ensemble − contact LR | +0.018 (+0.001, +0.034) | +0.025 (+0.010, +0.039) | +0.021 (+0.006, +0.036) | +0.034 (+0.021, +0.049) | +0.015 (−0.002, +0.033) |
+| hierarchical GNN − contact LR | +0.004 (−0.016, +0.024) | +0.021 (+0.003, +0.039) | +0.023 (+0.006, +0.040) | +0.014 (−0.002, +0.031) | +0.008 (−0.011, +0.029) |
+| 5-GNN ensemble − hierarchical GNN | +0.014 (+0.001, +0.027) | +0.004 (−0.009, +0.016) | −0.002 (−0.015, +0.011) | +0.020 (+0.008, +0.030) | +0.007 (−0.006, +0.021) |
+| contact LR − node2vec | +0.071 (+0.046, +0.095) | +0.048 (+0.024, +0.071) | +0.088 (+0.065, +0.112) | +0.051 (+0.032, +0.071) | +0.056 (+0.032, +0.078) |
+| contact LR − distance LR | +0.071 (+0.045, +0.096) | +0.066 (+0.041, +0.091) | +0.083 (+0.060, +0.106) | | |
+| `geo_sage` − GAT | +0.058 (+0.029, +0.087) | +0.068 (+0.036, +0.101) | +0.082 (+0.049, +0.113) | | |
+| pair transformer − GAT | +0.047 (+0.014, +0.076) | +0.062 (+0.027, +0.097) | +0.064 (+0.031, +0.097) | +0.089 (+0.055, +0.122) | +0.040 (+0.004, +0.075) |
+
+**Fresh split seeds 3 and 4** (`runs/<model>_s3`, `_s4`). The model search never saw these splits: every
+architecture and setting was frozen before they were run, so these numbers carry no selection bias.
+
+| model | test: seed 3 / 4 |
+|---|---|
+| 5-GNN ensemble | **0.741 / 0.716** |
+| hierarchical block GNN | 0.721 / 0.708 |
+| contact LR | 0.707 / 0.700 |
+| pair transformer | 0.676 / 0.663 |
+| node2vec | 0.656 / 0.645 |
+| 3-layer GAT | 0.587 / 0.624 |
+
+The ranking from seeds 0–2 holds, and the 5-GNN ensemble is best on both fresh splits.
+
+**rep3 held out** (train and val come from rep1 and rep2; `runs/<model>_rep3`)
+
+| model | trace: train / val / test | bags of 10 (correct / 124) | bags of 50 (correct / 24) | Δ vs GAT, 95% interval |
 |---|---|---|---|---|
-| distance-map logistic regression | `baseline --dataset ctcf --split replicate --test-replicate rep3` / `--dataset axin2 ... rep1` | 0.999 / 0.648 / 0.569 | 0.865 / 0.616 / 0.527 | 0.682 / 0.544 / 0.515 |
-| GAT, 3 layers | `train --dataset ctcf --split replicate --test-replicate rep3` / `--dataset axin2 ... rep1` | 0.854 / 0.766 / **0.586** | 0.821 / 0.713 / **0.535** | 0.696 / 0.616 / **0.524** |
+| 5-GNN ensemble | — / 0.744 / 0.597 | 0.753 (77) | 0.979 (14) | +0.062 (+0.032, +0.091) |
+| hierarchical block GNN | 0.788 / 0.726 / 0.587 | 0.716 (73) | 0.944 (14) | +0.053 (+0.021, +0.085) |
+| contact LR | 0.827 / 0.717 / **0.598** | 0.771 (82) | 0.924 (18) | +0.064 (+0.032, +0.095) |
+| pair transformer | 0.771 / 0.705 / 0.573 | 0.720 (78) | 0.903 (17) | +0.039 (+0.006, +0.070) |
+| distance LR, C on val | 0.773 / 0.648 / 0.560 | 0.621 (69) | 0.771 (18) | |
+| node2vec | 0.643 / 0.650 / 0.543 | 0.639 (72) | 0.764 (15) | |
+| 3-layer GAT | 0.730 / 0.646 / 0.535 | 0.614 (64) | 0.833 (12) | — |
+| mask-only control | 0.500 / 0.500 / 0.500 | 0.500 (62) | 0.500 (12) | |
+| *Interpretable model (original split), run 3 held out (= our rep3)* | — | — | *0.900 (10 / 20)* | |
 
-### Simpler variants (3 layers, random split, each task trained on its own dataset)
+**GAT variants, seed 0**
 
-| variant | command | CTCF chr3 | CTCF chr6 | AXIN2 |
+| run (`runs/…`) | model | trace: train / val / test | bags of 10 (correct / 128) | bags of 50 (correct / 22) |
 |---|---|---|---|---|
-| default: ELU, LeakyReLU in attention | `train --dataset ctcf` / `--dataset axin2` | 0.792 / 0.698 / 0.676 | 0.785 / 0.673 / 0.652 | 0.708 / 0.566 / 0.538 |
-| LeakyReLU after each layer | add `--act leaky_relu` | 0.773 / 0.708 / **0.684** | 0.766 / 0.670 / 0.657 | 0.599 / 0.550 / 0.547 |
-| ReLU after each layer | add `--act relu` | 0.740 / 0.675 / 0.653 | 0.743 / 0.665 / 0.651 | 0.636 / 0.563 / **0.559** |
-| sigmoid after each layer | add `--act sigmoid` | 0.739 / 0.653 / 0.645 | 0.740 / 0.671 / 0.650 | 0.603 / 0.547 / 0.523 |
-| no LeakyReLU in attention | add `--no-attn-leaky` | 0.768 / 0.683 / 0.668 | 0.759 / 0.673 / **0.659** | 0.603 / 0.564 / 0.528 |
+| `gat1` | GAT, 1 layer | 0.685 / 0.640 / 0.614 | 0.804 (74) | 0.950 (11) |
+| `gat` | GAT, 3 layers | 0.683 / 0.640 / 0.620 | 0.835 (93) | 0.967 (19) |
+| `gat6` | GAT, 6 layers | 0.563 / 0.540 / 0.542 | 0.645 (71) | 0.719 (12) |
+| `gat6_res` | + residual | 0.563 / 0.523 / 0.525 | 0.602 (72) | 0.661 (13) |
+| `gat6_bn` | + BatchNorm | 0.686 / 0.650 / 0.626 | 0.852 (96) | 1.000 (21) |
+| `gat6_bn_res` | + BatchNorm + residual | 0.743 / 0.642 / 0.608 | 0.804 (92) | 0.967 (19) |
+| `gat_xyz` | 3 layers, rotated xyz only | 0.544 / 0.548 / 0.532 | 0.597 (64) | 0.736 (11) |
+| `sage` | GraphSAGE, 3 layers | 0.756 / 0.658 / 0.607 | 0.795 (84) | 0.983 (17) |
+| — | *Interpretable pairwise GNN (original split, 3-seed ensemble)* | — | *0.868 (98)* | *0.992 (20)* |
 
-Commands above omit `python -m chromatin2disease.`. To reproduce every run, with outputs named as in `runs/`:
+**Findings**
 
-```bash
-T="python -m chromatin2disease.train"; B="python -m chromatin2disease.baseline"
-$B --dataset ctcf  --out runs/baseline_ctcf;   $B --dataset ctcf  --split replicate --test-replicate rep3 --out runs/baseline_ctcf_rep3
-$B --dataset axin2 --out runs/baseline_axin2;  $B --dataset axin2 --split replicate --test-replicate rep1 --out runs/baseline_axin2_rep1
-$T --dataset ctcf  --out runs/ctcf_gat3;   $T --dataset ctcf  --layers 1 --out runs/ctcf_gat1
-$T --dataset axin2 --out runs/axin2_gat3;  $T --dataset axin2 --layers 1 --out runs/axin2_gat1
-$T --dataset all   --out runs/all_gat3
-$T --dataset ctcf  --split replicate --test-replicate rep3 --out runs/ctcf_gat3_rep3
-$T --dataset axin2 --split replicate --test-replicate rep1 --out runs/axin2_gat3_rep1
-for d in ctcf axin2; do
-  for a in leaky_relu relu sigmoid; do $T --dataset $d --act $a --out runs/${d}_gat3_${a/_relu/}; done
-  $T --dataset $d --no-attn-leaky --out runs/${d}_gat3_noattnleaky
-done
-```
+* **Regularisation and the contact transform mattered most.**
+  * The earlier distance baseline (C = 0.05) overfit, with train 0.92 against test 0.58.
+  * Picking C on validation lifts it to 0.62.
+  * Replacing distances with soft contacts lifts it to 0.70, ahead of node2vec on every seed.
+  * The chosen C (1e-4 to 2e-4) is about 300 times smaller than before.
+* **Invariant node features fixed the GNN.** Replacing xyz with the 75 invariant features gains 0.06–0.08 over the
+  GAT on every seed (`geo_sage`).
+* **The best single GNN summarises the contact map in blocks.** The hierarchical block GNN beats the contact LR,
+  0.713 against 0.699 mean over seeds 0–4, by embedding contact-map blocks at two resolutions. Its ablations show
+  that message passing between windows adds nothing measurable; the block-edge readout carries the gain.
+* **The pair transformer beats the GAT by 0.04–0.09 on every seed**, mostly through its per-pair distance kernels.
+* **The 5-GNN ensemble is the best model: 0.722 test over seeds 0–4, with bags of 50 ranked perfectly on all
+  seeds.** It beats the contact LR on every seed (+0.015 to +0.034; the interval excludes 0 on 4 of 5).
+* **A held-out replicate is still the weak point.** On rep3 every model drops to 0.54–0.60.
+  * The contact LR transfers best (+0.06 over the GAT), and the ensemble adds nothing.
+  * For the four strongest models, bags of 50 still rank at 0.90–0.98, but logit 0 calls only 14–18 of 24
+    correctly. Scores shift between
+    replicates, the failure the interpretable-model project reports for run 3.
+  * rep3 test traces share fewer segments (38 against 44) and have fewer contacts (102 against 143), which points
+    to a batch effect.
+* **The plain 6-layer GAT oversmoothed, and BatchNorm fixes it.** Over six layers the last-layer node-state norm
+  grows from 8.6 to 93.7, and the within-trace cosine similarity rises from 0.26 (3 layers) to 0.77. With
+  BatchNorm these are 3.5 and 0.21. A residual alone does not help.
+* **Segment identity is needed, and it is not a leak.** The xyz-only GAT is near chance (0.532), while the
+  mask-only control is exactly 0.500.
+* **Random rotation helps the xyz GAT a little** (0.611 against 0.595 without it). Orientation carries no label
+  signal: a gyration-tensor logistic regression scores 0.542 in the microscope frame and 0.539 invariant. The
+  model trained without rotation still learns to use orientation: rotating its test traces lowers it from 0.598
+  to 0.572.
+* **Caveats.**
+  * Validation is optimistic for models that keep their best epoch or C.
+  * Architectures and settings were chosen on the validation sets of split seeds 0–2, so those test numbers may
+    carry a little selection bias. The fresh seeds 3 and 4 give the same ranking, so the bias is small.
+  * The 5-GNN ensemble's members were chosen on validation of seeds 0–2.
 
-Every run folder in `runs/`, baselines included, holds `config.json` with the exact flags and `metrics.json` with the
-train, val and test ROC-AUC per task and locus. The tables above are read from those files.
+**Experiment folders (`experiments/`).** Models trained outside the package, each picked on validation of seeds
+0–2 and then run once on seeds 3 and 4:
 
-How to read these numbers:
+| folder | final model | mean val / test, seeds 0–2 | test, seeds 3 / 4 | audit |
+|---|---|---|---|---|
+| `hierarchy` | `pnb4_8`, windows of 4 and 8 with block-edge readouts (packaged as `--arch hier`) | 0.709 / 0.712 | 0.721 / 0.708 | seeds 0–4 reproduce exactly |
+| `hybrid` | GraphSAGE residual on a cross-fitted contact-LR offset, 5 inits | 0.722 / 0.707 | 0.718 / 0.703 | valid, bit-exact |
+| `pretrain` | geo GNN with segment-drop augmentation + 8-view test-time averaging | 0.706 / 0.696 | 0.731 / 0.686 | valid, bit-exact |
+| `geometry` | continuous-filter GNN with local-frame angles, 3 inits | 0.705 / 0.688 | 0.736 / 0.698 | valid; the gain is mostly from init averaging |
+| `interpretable` | faithful re-implementation of the interpretable pairwise GNN on our splits | 0.681 / 0.667 | 0.695 / 0.684 | fixed: 160-trace steps, all splits re-run |
 
-* **The GAT beats the non-graph baseline under the random split.** On CTCF it gains about 0.06 to 0.08 test ROC-AUC.
-* **Joint training helps CTCF.** Sharing the encoder with the AXIN2 task gives the best CTCF scores.
-* **The variants differ by at most about 0.04, which is within what one seed can resolve.** Sigmoid is the
-  weakest on every locus. Removing the attention LeakyReLU barely changes CTCF. Repeat with several seeds
-  before drawing conclusions.
-* **Performance drops on a held-out replicate,** from about 0.66 to 0.56 on CTCF, and AXIN2 is near chance. Validation
-  traces come from the training replicates, so validation ROC-AUC overestimates the held-out score. Part of the
-  random-split signal is therefore specific to each imaging run. Report the replicate split as the honest
-  generalisation estimate, and consider per-replicate normalisation or training across more replicates.
-* **The baseline overfits heavily.** Its train ROC-AUC reaches 0.97 to 1.00 on chr3, against about 0.6 on val and test.
-* **Single-chromosome classification is hard.** CTCF loss changes loop frequencies at the population level, but individual
-  chromosomes are very heterogeneous. AXIN2 traces also detect only about 10 of 25 segments on average.
-* **Larger models gained little.** An earlier model with layer normalisation, residual connections, a scheduler and
-  gradient clipping scored 0.005 to 0.03 above a 4-head model with edge features. That model in turn was within
-  about 0.025 of the current single-head model, higher on most loci.
-
-Attention maps for the 1-layer CTCF model are produced with `python -m chromatin2disease.interpret runs/ctcf_gat1`.
-Readout attention concentrates on a few segments, for example chr6 around 51.4 Mb and 52.7 Mb, and is similar in both
-classes. The classes differ mainly in what the model learns at those segments, not in where it looks.
+`experiments/final/` holds the 5-GNN ensemble search, the comparison with the interpretable model, the `pnb4_8` ablations and the
+leave-one-member-out results. `experiments/transfer/` holds the held-out-replicate diagnostics.

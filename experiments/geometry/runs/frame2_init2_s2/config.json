@@ -1,0 +1,23 @@
+{
+  "config": "frame2",
+  "seed": 2,
+  "conv": "frame",
+  "hidden": 64,
+  "layers": 2,
+  "radius": 238,
+  "dropout": 0.2,
+  "tor": "none",
+  "chiral": false,
+  "vec_init": true,
+  "vn": false,
+  "use_geo": true,
+  "dom": false,
+  "pro": "none",
+  "pro_l2": 0.0,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "epochs": 50,
+  "patience": 10,
+  "batch": 32,
+  "inits": 1
+}

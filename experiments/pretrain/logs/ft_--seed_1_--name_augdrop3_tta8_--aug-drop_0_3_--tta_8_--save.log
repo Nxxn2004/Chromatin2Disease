@@ -1,0 +1,33 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+train: 8040 traces -> 3183 pairs, mean 43.1 shared loci, mean 137 contacts
+val: 1724 traces -> 670 pairs, mean 42.2 shared loci, mean 130 contacts
+test: 1724 traces -> 663 pairs, mean 42.7 shared loci, mean 134 contacts
+epoch   1  loss 0.6890  val trace AUC 0.5998  51s
+epoch   2  loss 0.7130  val trace AUC 0.6013  95s
+epoch   3  loss 0.7476  val trace AUC 0.6400  78s
+epoch   4  loss 0.6989  val trace AUC 0.6722  79s
+epoch   5  loss 0.7131  val trace AUC 0.6812  92s
+epoch   6  loss 0.7239  val trace AUC 0.6807  90s
+epoch   7  loss 0.6415  val trace AUC 0.6853  142s
+epoch   8  loss 0.6706  val trace AUC 0.6834  90s
+epoch   9  loss 0.6079  val trace AUC 0.6891  196s
+epoch  10  loss 0.5791  val trace AUC 0.6870  92s
+epoch  11  loss 0.7297  val trace AUC 0.6868  119s
+epoch  12  loss 0.5559  val trace AUC 0.6915  81s
+epoch  13  loss 0.7095  val trace AUC 0.6935  117s
+epoch  14  loss 0.5723  val trace AUC 0.6964  87s
+epoch  15  loss 0.5721  val trace AUC 0.6913  116s
+epoch  16  loss 0.5109  val trace AUC 0.6872  85s
+epoch  17  loss 0.6010  val trace AUC 0.6890  114s
+epoch  18  loss 0.5704  val trace AUC 0.6860  77s
+epoch  19  loss 0.7476  val trace AUC 0.6844  129s
+epoch  20  loss 0.6572  val trace AUC 0.6886  99s
+epoch  21  loss 0.5029  val trace AUC 0.6874  93s
+epoch  22  loss 0.5199  val trace AUC 0.6755  140s
+epoch  23  loss 0.4720  val trace AUC 0.6792  106s
+epoch  24  loss 0.5968  val trace AUC 0.6755  110s
+train trace_auc 0.782  bag10_auc 0.988  bag10_correct 590  bag10_total 634  bag50_auc 1.000  bag50_correct 124  bag50_total 124
+val   trace_auc 0.698  bag10_auc 0.937  bag10_correct 115  bag10_total 130  bag50_auc 1.000  bag50_correct 23  bag50_total 24
+test  trace_auc 0.700  bag10_auc 0.938  bag10_correct 110  bag10_total 130  bag50_auc 1.000  bag50_correct 24  bag50_total 24
+plain (no TTA): train 0.7850  val 0.6964  test 0.6945

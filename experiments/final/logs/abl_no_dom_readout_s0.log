@@ -1,0 +1,27 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+abl_no_dom_readout s0 {"hidden": 32, "seg_layers": 0, "dom_layers": 1, "pool": "win", "win": 8, "K": null, "tau": 1.0, "pool_init": "win", "rel_cut": [150.0, 238.0, 400.0], "chain": true, "dom_rel_cut": [150.0, 238.0, 400.0], "dom_mode": "gcn", "dpair": false, "dpair_l2": 0.01, "seg_readout": true, "dom_readout": false, "dropout": 0.3, "in_drop": 0.1, "lr": 0.001, "wd": 0.01, "batch": 64, "epochs": 60, "patience": 10, "ent": 0.0, "smooth": 0.0, "levels": 1, "unet": false, "contact_rows": false, "vnode": false, "ins_w": 5, "inits": 1, "block": false, "block_readout": true, "branches": [{"pool": "win", "win": 4, "block": true, "dom_mode": "edge"}, {"pool": "win", "win": 8, "block": true, "dom_mode": "edge"}], "aux": 0.0, "stride": null, "node_drop": 0.0, "ema": 0.0, "jitter": 0.0, "init_offset": 0, "blk_ch": ["s238"], "pos_emb": true, "edge_upd": false, "seg_id": true, "use_geo": true}
+  ep  1 loss 0.6991 val 0.6178 (5.3s)
+  ep  2 loss 0.6768 val 0.6451 (4.4s)
+  ep  3 loss 0.6189 val 0.6787 (4.0s)
+  ep  4 loss 0.6363 val 0.7035 (3.9s)
+  ep  5 loss 0.6421 val 0.7105 (3.9s)
+  ep  6 loss 0.6108 val 0.7142 (3.8s)
+  ep  7 loss 0.5865 val 0.7191 (4.0s)
+  ep  8 loss 0.5343 val 0.7193 (3.5s)
+  ep  9 loss 0.6699 val 0.7173 (3.5s)
+  ep 10 loss 0.5535 val 0.7215 (4.0s)
+  ep 11 loss 0.6165 val 0.7205 (3.9s)
+  ep 12 loss 0.5945 val 0.7211 (4.1s)
+  ep 13 loss 0.5911 val 0.7237 (3.8s)
+  ep 14 loss 0.5617 val 0.7211 (4.6s)
+  ep 15 loss 0.5555 val 0.7184 (3.8s)
+  ep 16 loss 0.5158 val 0.7219 (3.8s)
+  ep 17 loss 0.6595 val 0.7206 (3.7s)
+  ep 18 loss 0.5692 val 0.7195 (4.1s)
+  ep 19 loss 0.6058 val 0.7222 (4.3s)
+  ep 20 loss 0.4188 val 0.7166 (4.1s)
+  ep 21 loss 0.6411 val 0.7208 (4.2s)
+  ep 22 loss 0.5248 val 0.7170 (5.1s)
+  ep 23 loss 0.6093 val 0.7131 (4.6s)
+RESULT abl_no_dom_readout s0 train 0.7827 val 0.7237 epochs [13] 103s

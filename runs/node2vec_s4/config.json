@@ -1,0 +1,17 @@
+{
+  "test_replicate": null,
+  "min_loci": 37,
+  "contact_nm": 238.0,
+  "k": 10,
+  "dim": 64,
+  "walks": 200,
+  "walk_length": 40,
+  "window": 5,
+  "p": 1.0,
+  "q": 1.0,
+  "negatives": 5,
+  "epochs": 5,
+  "C": 0.05,
+  "seed": 4,
+  "out": "runs/node2vec_s4"
+}

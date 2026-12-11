@@ -1,0 +1,8 @@
+{
+  "members": [
+    "runs/baseline_s1:contact",
+    "experiments/hierarchy/runs/pnb4_8_s1",
+    "runs/pair_s1"
+  ],
+  "out": "experiments/hierarchy/ens/ens3h_s1"
+}

@@ -1,0 +1,23 @@
+{
+  "seed": 1,
+  "name": "augdrop3_tta8",
+  "init": null,
+  "mode": "full",
+  "enc_lr_mult": 0.1,
+  "aux": 0.0,
+  "pool": "train",
+  "aug_drop": 0.3,
+  "rematch": 0,
+  "epochs": 50,
+  "patience": 10,
+  "bs": 32,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "dropout": 0.2,
+  "hidden": 64,
+  "ema": 0.0,
+  "init_seed": null,
+  "tta": 8,
+  "tta_p": 0.3,
+  "save": true
+}

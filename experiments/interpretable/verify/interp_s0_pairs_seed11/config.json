@@ -1,0 +1,21 @@
+{
+  "split": "s0",
+  "split_seed": 0,
+  "test_replicate": null,
+  "min_loci": 37,
+  "contact_nm": 238.0,
+  "stop": "trace",
+  "batching": "pairs",
+  "seeds": [
+    11
+  ],
+  "device": "cpu",
+  "lr": 0.003,
+  "weight_decay": 0.0001,
+  "bag": 10,
+  "bags_per_step": 8,
+  "epochs": 80,
+  "patience": 12,
+  "min_delta": 0.0001,
+  "width": 16
+}

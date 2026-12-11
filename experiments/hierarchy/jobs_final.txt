@@ -1,0 +1,4 @@
+# frozen final config pnb4_8 (selected by mean val over seeds 0-2 among the top-3 seed-0-val configs); no tuning
+pnb4_8|3|||--save
+pnb4_8|4|||--save
+pnb4_8|0|||--rep rep3 --save

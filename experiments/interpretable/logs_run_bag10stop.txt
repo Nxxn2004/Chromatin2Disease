@@ -1,0 +1,113 @@
+=== interp_s0_bag10stop {'split': 's0', 'split_seed': 0, 'test_replicate': None, 'min_loci': 37, 'contact_nm': 238.0, 'stop': 'bag10', 'seeds': [11, 22, 33], 'device': 'cpu', 'lr': 0.003, 'weight_decay': 0.0001, 'bag': 10, 'bags_per_step': 8, 'epochs': 80, 'patience': 12, 'min_delta': 0.0001, 'width': 16}
+  train 6382 graphs  val 1320 graphs  test 1328 graphs
+  seed 11 epoch   1 loss 0.6710 val bag10 0.7356 (6s) *
+  seed 11 epoch   2 loss 0.6716 val bag10 0.7397 (5s) *
+  seed 11 epoch   3 loss 0.6540 val bag10 0.7703 (5s) *
+  seed 11 epoch   4 loss 0.5396 val bag10 0.9138 (5s) *
+  seed 11 epoch   5 loss 0.3670 val bag10 0.9214 (5s) *
+  seed 11 epoch   6 loss 0.2837 val bag10 0.9111 (5s)
+  seed 11 epoch   7 loss 0.2344 val bag10 0.9136 (5s)
+  seed 11 epoch   8 loss 0.2223 val bag10 0.7915 (5s)
+  seed 11 epoch   9 loss 0.2387 val bag10 0.8989 (5s)
+  seed 11 epoch  10 loss 0.1913 val bag10 0.8770 (5s)
+  seed 11 epoch  11 loss 0.1651 val bag10 0.9006 (5s)
+  seed 11 epoch  12 loss 0.1698 val bag10 0.8679 (5s)
+  seed 11 epoch  13 loss 0.2154 val bag10 0.9092 (5s)
+  seed 11 epoch  14 loss 0.1866 val bag10 0.8923 (5s)
+  seed 11 epoch  15 loss 0.1628 val bag10 0.8962 (5s)
+  seed 11 epoch  16 loss 0.1424 val bag10 0.8452 (5s)
+  seed 11 epoch  17 loss 0.1455 val bag10 0.8667 (5s)
+  seed 11: best epoch 5  train 0.7437  val 0.6797  test 0.6726  (1.5 min)
+  seed 22 epoch   1 loss 0.6773 val bag10 0.7410 (5s) *
+  seed 22 epoch   2 loss 0.6664 val bag10 0.7930 (5s) *
+  seed 22 epoch   3 loss 0.5573 val bag10 0.9250 (5s) *
+  seed 22 epoch   4 loss 0.3675 val bag10 0.9060 (5s)
+  seed 22 epoch   5 loss 0.3249 val bag10 0.9148 (5s)
+  seed 22 epoch   6 loss 0.2500 val bag10 0.9062 (5s)
+  seed 22 epoch   7 loss 0.2232 val bag10 0.9158 (5s)
+  seed 22 epoch   8 loss 0.2672 val bag10 0.9150 (5s)
+  seed 22 epoch   9 loss 0.2234 val bag10 0.8884 (5s)
+  seed 22 epoch  10 loss 0.1851 val bag10 0.8975 (5s)
+  seed 22 epoch  11 loss 0.1878 val bag10 0.9055 (5s)
+  seed 22 epoch  12 loss 0.1913 val bag10 0.8945 (5s)
+  seed 22 epoch  13 loss 0.1610 val bag10 0.7874 (5s)
+  seed 22 epoch  14 loss 0.1941 val bag10 0.8818 (5s)
+  seed 22 epoch  15 loss 0.1744 val bag10 0.8484 (5s)
+  seed 22: best epoch 3  train 0.7352  val 0.6803  test 0.6671  (1.3 min)
+  seed 33 epoch   1 loss 0.6690 val bag10 0.7336 (5s) *
+  seed 33 epoch   2 loss 0.6650 val bag10 0.7480 (5s) *
+  seed 33 epoch   3 loss 0.6361 val bag10 0.8589 (5s) *
+  seed 33 epoch   4 loss 0.5018 val bag10 0.8796 (5s) *
+  seed 33 epoch   5 loss 0.3779 val bag10 0.8975 (5s) *
+  seed 33 epoch   6 loss 0.2976 val bag10 0.9211 (5s) *
+  seed 33 epoch   7 loss 0.2613 val bag10 0.7959 (5s)
+  seed 33 epoch   8 loss 0.2520 val bag10 0.8950 (5s)
+  seed 33 epoch   9 loss 0.2042 val bag10 0.8506 (5s)
+  seed 33 epoch  10 loss 0.1943 val bag10 0.8821 (5s)
+  seed 33 epoch  11 loss 0.1725 val bag10 0.9062 (5s)
+  seed 33 epoch  12 loss 0.2039 val bag10 0.8950 (5s)
+  seed 33 epoch  13 loss 0.1806 val bag10 0.8638 (5s)
+  seed 33 epoch  14 loss 0.1962 val bag10 0.8872 (5s)
+  seed 33 epoch  15 loss 0.2067 val bag10 0.8918 (5s)
+  seed 33 epoch  16 loss 0.1934 val bag10 0.8933 (5s)
+  seed 33 epoch  17 loss 0.1924 val bag10 0.8774 (5s)
+  seed 33 epoch  18 loss 0.1676 val bag10 0.8872 (5s)
+  seed 33: best epoch 6  train 0.7798  val 0.6688  test 0.6708  (1.6 min)
+ENSEMBLE interp_s0_bag10stop: train 0.7684  val 0.6833  test 0.6797  test bag10 0.926 (92/128)  bag50 1.000 (15/22)  cutoff -1.381: bag10 106 bag50 21
+=== interp_rep3_bag10stop {'split': 'rep3', 'split_seed': 0, 'test_replicate': 'rep3', 'min_loci': 37, 'contact_nm': 238.0, 'stop': 'bag10', 'seeds': [11, 22, 33], 'device': 'cpu', 'lr': 0.003, 'weight_decay': 0.0001, 'bag': 10, 'bags_per_step': 8, 'epochs': 80, 'patience': 12, 'min_delta': 0.0001, 'width': 16}
+  train 6718 graphs  val 1166 graphs  test 1250 graphs
+  seed 11 epoch   1 loss 0.6553 val bag10 0.7492 (6s) *
+  seed 11 epoch   2 loss 0.6546 val bag10 0.7919 (6s) *
+  seed 11 epoch   3 loss 0.5616 val bag10 0.8455 (6s) *
+  seed 11 epoch   4 loss 0.4207 val bag10 0.9440 (6s) *
+  seed 11 epoch   5 loss 0.3137 val bag10 0.9298 (6s)
+  seed 11 epoch   6 loss 0.2523 val bag10 0.9258 (6s)
+  seed 11 epoch   7 loss 0.2332 val bag10 0.9311 (6s)
+  seed 11 epoch   8 loss 0.2224 val bag10 0.9212 (6s)
+  seed 11 epoch   9 loss 0.1981 val bag10 0.9110 (6s)
+  seed 11 epoch  10 loss 0.1750 val bag10 0.8947 (6s)
+  seed 11 epoch  11 loss 0.1772 val bag10 0.9034 (6s)
+  seed 11 epoch  12 loss 0.2076 val bag10 0.9009 (6s)
+  seed 11 epoch  13 loss 0.1753 val bag10 0.9061 (6s)
+  seed 11 epoch  14 loss 0.1770 val bag10 0.8803 (6s)
+  seed 11 epoch  15 loss 0.2248 val bag10 0.8852 (6s)
+  seed 11 epoch  16 loss 0.1701 val bag10 0.8950 (6s)
+  seed 11: best epoch 4  train 0.7485  val 0.6920  test 0.5815  (1.5 min)
+  seed 22 epoch   1 loss 0.6595 val bag10 0.7467 (6s) *
+  seed 22 epoch   2 loss 0.6527 val bag10 0.7849 (6s) *
+  seed 22 epoch   3 loss 0.4981 val bag10 0.8757 (6s) *
+  seed 22 epoch   4 loss 0.3503 val bag10 0.8901 (6s) *
+  seed 22 epoch   5 loss 0.2776 val bag10 0.8427 (6s)
+  seed 22 epoch   6 loss 0.2441 val bag10 0.9018 (6s) *
+  seed 22 epoch   7 loss 0.2463 val bag10 0.9221 (6s) *
+  seed 22 epoch   8 loss 0.1859 val bag10 0.8932 (6s)
+  seed 22 epoch   9 loss 0.1838 val bag10 0.8966 (6s)
+  seed 22 epoch  10 loss 0.2044 val bag10 0.9003 (6s)
+  seed 22 epoch  11 loss 0.1615 val bag10 0.8147 (6s)
+  seed 22 epoch  12 loss 0.1682 val bag10 0.7633 (6s)
+  seed 22 epoch  13 loss 0.1504 val bag10 0.7833 (6s)
+  seed 22 epoch  14 loss 0.1843 val bag10 0.9027 (6s)
+  seed 22 epoch  15 loss 0.1916 val bag10 0.8104 (6s)
+  seed 22 epoch  16 loss 0.1772 val bag10 0.7787 (6s)
+  seed 22 epoch  17 loss 0.1626 val bag10 0.8061 (6s)
+  seed 22 epoch  18 loss 0.1796 val bag10 0.8707 (6s)
+  seed 22 epoch  19 loss 0.1485 val bag10 0.8501 (6s)
+  seed 22: best epoch 7  train 0.7741  val 0.6795  test 0.5853  (1.8 min)
+  seed 33 epoch   1 loss 0.6590 val bag10 0.7467 (6s) *
+  seed 33 epoch   2 loss 0.6482 val bag10 0.7716 (6s) *
+  seed 33 epoch   3 loss 0.5646 val bag10 0.9126 (6s) *
+  seed 33 epoch   4 loss 0.4032 val bag10 0.9391 (6s) *
+  seed 33 epoch   5 loss 0.2788 val bag10 0.9363 (6s)
+  seed 33 epoch   6 loss 0.2529 val bag10 0.8917 (6s)
+  seed 33 epoch   7 loss 0.2494 val bag10 0.9271 (6s)
+  seed 33 epoch   8 loss 0.1865 val bag10 0.9224 (6s)
+  seed 33 epoch   9 loss 0.2250 val bag10 0.9267 (6s)
+  seed 33 epoch  10 loss 0.2174 val bag10 0.8258 (6s)
+  seed 33 epoch  11 loss 0.1790 val bag10 0.8898 (6s)
+  seed 33 epoch  12 loss 0.1781 val bag10 0.9234 (6s)
+  seed 33 epoch  13 loss 0.1752 val bag10 0.9252 (6s)
+  seed 33 epoch  14 loss 0.1804 val bag10 0.8873 (6s)
+  seed 33 epoch  15 loss 0.1534 val bag10 0.8692 (6s)
+  seed 33 epoch  16 loss 0.1730 val bag10 0.9092 (6s)
+  seed 33: best epoch 4  train 0.7611  val 0.6938  test 0.5838  (1.5 min)
+ENSEMBLE interp_rep3_bag10stop: train 0.7727  val 0.6933  test 0.5856  test bag10 0.740 (62/124)  bag50 0.958 (12/24)  cutoff +6.631: bag10 74 bag50 18

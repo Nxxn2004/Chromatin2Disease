@@ -1,0 +1,31 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+train: 8040 traces -> 3189 pairs, mean 43.1 shared loci, mean 137 contacts
+val: 1724 traces -> 664 pairs, mean 42.7 shared loci, mean 133 contacts
+test: 1724 traces -> 662 pairs, mean 42.5 shared loci, mean 131 contacts
+pnb4_8 s4 {"hidden": 32, "seg_layers": 0, "dom_layers": 1, "pool": "win", "win": 8, "K": null, "tau": 1.0, "pool_init": "win", "rel_cut": [150.0, 238.0, 400.0], "chain": true, "dom_rel_cut": [150.0, 238.0, 400.0], "dom_mode": "gcn", "dpair": false, "dpair_l2": 0.01, "seg_readout": true, "dom_readout": true, "dropout": 0.3, "in_drop": 0.1, "lr": 0.001, "wd": 0.01, "batch": 64, "epochs": 60, "patience": 10, "ent": 0.0, "smooth": 0.0, "levels": 1, "unet": false, "contact_rows": false, "vnode": false, "ins_w": 5, "inits": 1, "block": false, "block_readout": true, "branches": [{"pool": "win", "win": 4, "block": true, "dom_mode": "edge"}, {"pool": "win", "win": 8, "block": true, "dom_mode": "edge"}], "aux": 0.0, "stride": null, "node_drop": 0.0, "ema": 0.0, "jitter": 0.0, "init_offset": 0, "blk_ch": ["s238"], "pos_emb": true, "edge_upd": false}
+  ep  1 loss 0.6763 val 0.6307 (6.9s)
+  ep  2 loss 0.6642 val 0.6452 (7.0s)
+  ep  3 loss 0.6358 val 0.6764 (6.3s)
+  ep  4 loss 0.6825 val 0.6868 (5.9s)
+  ep  5 loss 0.6382 val 0.7026 (6.1s)
+  ep  6 loss 0.6735 val 0.7073 (5.9s)
+  ep  7 loss 0.6684 val 0.7112 (5.8s)
+  ep  8 loss 0.5428 val 0.7112 (6.3s)
+  ep  9 loss 0.5724 val 0.7090 (5.8s)
+  ep 10 loss 0.6236 val 0.7171 (6.4s)
+  ep 11 loss 0.5712 val 0.7163 (7.0s)
+  ep 12 loss 0.5386 val 0.7204 (7.0s)
+  ep 13 loss 0.5939 val 0.7212 (6.9s)
+  ep 14 loss 0.5442 val 0.7237 (7.0s)
+  ep 15 loss 0.5040 val 0.7207 (7.8s)
+  ep 16 loss 0.5657 val 0.7201 (8.4s)
+  ep 17 loss 0.5112 val 0.7180 (8.1s)
+  ep 18 loss 0.5398 val 0.7207 (7.7s)
+  ep 19 loss 0.4707 val 0.7188 (7.7s)
+  ep 20 loss 0.4747 val 0.7210 (7.9s)
+  ep 21 loss 0.5380 val 0.7208 (7.6s)
+  ep 22 loss 0.5807 val 0.7177 (7.5s)
+  ep 23 loss 0.6388 val 0.7195 (7.7s)
+  ep 24 loss 0.5052 val 0.7211 (8.5s)
+RESULT pnb4_8 s4 train 0.8092 val 0.7237 epochs [14] 183s

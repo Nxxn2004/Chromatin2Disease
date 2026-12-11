@@ -1,25 +1,22 @@
 #!/usr/bin/env bash
-# Download chromatin tracing files listed in metadata/<task>_manifest.tsv from the public
+# Download the CTCF chr6 chromatin tracing files listed in metadata/ctcf_manifest.tsv from the public
 # 4DN open-data S3 bucket (anonymous access, no AWS account needed) and verify their md5.
 #
 #   ctcf   Hafner et al. (2023) Mol Cell, https://doi.org/10.1016/j.molcel.2023.04.008
-#          (12 core tables, ~140 MB)
-#   axin2  Llimos et al. (2022) Nat Commun, https://doi.org/10.1038/s41467-022-29625-6
-#          (12 FOF-CT tables, ~7 MB)
+#          (6 core tables of the chr6 Hoxa locus)
 #
-# Layout produced:  $DATA_DIR/<task>-data/<region>/<condition>/<experiment>/<file>.csv
+# Layout produced:  $DATA_DIR/<replicate>_<condition>.csv   (e.g. data/rep1_untreated.csv)
 # DATA_DIR defaults to data/ in the repo. Files already present with the right md5 are skipped.
 #
-# Usage: bash scripts/download_data.sh [ctcf|axin2|all]      (default: all)
+# Usage: bash scripts/download_data.sh [ctcf]      (default: ctcf)
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-TARGET="${1:-all}"
+TARGET="${1:-ctcf}"
 DATA_DIR="${DATA_DIR:-${REPO_ROOT}/data}"
 case "${TARGET}" in
-  all) TASKS=(axin2 ctcf) ;;
-  axin2|ctcf) TASKS=("${TARGET}") ;;
-  *) echo "usage: $0 [ctcf|axin2|all]" >&2; exit 2 ;;
+  ctcf|all) TASKS=(ctcf) ;;
+  *) echo "usage: $0 [ctcf]" >&2; exit 2 ;;
 esac
 
 command -v aws >/dev/null || { echo "aws CLI not found; install it first (https://aws.amazon.com/cli/)" >&2; exit 1; }
@@ -30,15 +27,15 @@ md5_of() {
 
 for task in "${TASKS[@]}"; do
   manifest="${REPO_ROOT}/metadata/${task}_manifest.tsv"
-  out_dir="${DATA_DIR}/${task}-data"
-  # emit region, condition, experiment, file, md5, s3_key by header name
+  out_dir="${DATA_DIR}"
+  # emit replicate, condition, file, md5, s3_key by header name
   awk -F'\t' 'NR==1{for(i=1;i<=NF;i++)c[$i]=i; next}
-              {print $c["region"]"\t"$c["condition"]"\t"$c["experiment"]"\t"$c["file"]"\t"$c["md5"]"\t"$c["s3_key"]}' \
+              {print $c["replicate"]"\t"$c["condition"]"\t"$c["file"]"\t"$c["md5"]"\t"$c["s3_key"]}' \
       "${manifest}" |
-  while IFS=$'\t' read -r region condition experiment file md5 s3_key; do
-    rel="${region}/${condition}/${experiment}/${file}.csv"
+  while IFS=$'\t' read -r replicate condition file md5 s3_key; do
+    rel="${replicate}_${condition}.csv"
     dest="${out_dir}/${rel}"
-    mkdir -p "$(dirname "${dest}")"
+    mkdir -p "${out_dir}"
     if [[ -f "${dest}" && "$(md5_of "${dest}")" == "${md5}" ]]; then
       echo "ok (cached)  ${task}: ${rel}"
       continue

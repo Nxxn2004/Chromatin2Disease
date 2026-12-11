@@ -1,0 +1,6 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+train (3 inits) trace_auc 0.802  bag10_auc 0.996  bag10_correct 613  bag10_total 636  bag50_auc 1.000  bag50_correct 124  bag50_total 124
+val   (3 inits) trace_auc 0.707  bag10_auc 0.946  bag10_correct 114  bag10_total 132  bag50_auc 1.000  bag50_correct 23  bag50_total 24
+test  (3 inits) trace_auc 0.736  bag10_auc 0.962  bag10_correct 115  bag10_total 130  bag50_auc 1.000  bag50_correct 21  bag50_total 22
+{"tag": "frame2_i3", "seed": 3, "combined": true, "train": 0.8025, "val": 0.707, "test": 0.7358}

@@ -1,0 +1,15 @@
+s0 0.777 0.728 0.705 bag10 0.941 113 bag50 1.0
+s1 0.784 0.701 0.714 bag10 0.959 113 bag50 1.0
+s2 0.801 0.698 0.716 bag10 0.945 106 bag50 1.0
+s3 0.81 0.71 0.721 bag10 0.962 113 bag50 1.0
+s4 0.809 0.724 0.708 bag10 0.941 109 bag50 1.0
+rep3 0.788 0.726 0.587 bag10 0.716 73 bag50 0.944
+repro_s0 0.777 0.728 0.705 bag10 0.941 113 bag50 1.0
+s0 vs baseline:contact: test trace AUC  A 0.705  B 0.701  A - B +0.004 (95% CI -0.016 to +0.024)
+s1 vs baseline_s1:contact: test trace AUC  A 0.714  B 0.692  A - B +0.021 (95% CI +0.003 to +0.039)
+s2 vs baseline_s2:contact: test trace AUC  A 0.716  B 0.693  A - B +0.023 (95% CI +0.006 to +0.040)
+s3 vs baseline_s3:contact: test trace AUC  A 0.721  B 0.707  A - B +0.014 (95% CI -0.002 to +0.031)
+s4 vs baseline_s4:contact: test trace AUC  A 0.708  B 0.700  A - B +0.008 (95% CI -0.011 to +0.029)
+rep3 vs baseline_rep3:contact: test trace AUC  A 0.587  B 0.598  A - B -0.011 (95% CI -0.036 to +0.015)
+
+[exited with code 0]

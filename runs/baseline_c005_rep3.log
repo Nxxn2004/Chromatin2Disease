@@ -1,0 +1,12 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+train: 7834 traces -> 3359 pairs, mean 44.0 shared loci, mean 143 contacts
+val: 1383 traces -> 583 pairs, mean 43.3 shared loci, mean 137 contacts
+test: 2271 traces -> 625 pairs, mean 38.2 shared loci, mean 102 contacts
+distance train trace_auc 0.912  bag10_auc 1.000  bag10_correct 669  bag10_total 670  bag50_auc 1.000  bag50_correct 132  bag50_total 132
+distance val   trace_auc 0.559  bag10_auc 0.694  bag10_correct 76  bag10_total 114  bag50_auc 0.860  bag50_correct 15  bag50_total 20
+distance test  trace_auc 0.531  bag10_auc 0.591  bag10_correct 75  bag10_total 124  bag50_auc 0.632  bag50_correct 16  bag50_total 24
+mask     train trace_auc 0.500  bag10_auc 0.500  bag10_correct 335  bag10_total 670  bag50_auc 0.500  bag50_correct 66  bag50_total 132
+mask     val   trace_auc 0.500  bag10_auc 0.500  bag10_correct 57  bag10_total 114  bag50_auc 0.500  bag50_correct 10  bag50_total 20
+mask     test  trace_auc 0.500  bag10_auc 0.500  bag10_correct 62  bag10_total 124  bag50_auc 0.500  bag50_correct 12  bag50_total 24
+saved to runs/baseline_rep3

@@ -1,0 +1,29 @@
+{
+  "train": {
+    "trace_auc": 0.6382975501491142,
+    "bag10_auc": 0.8640085439658242,
+    "bag10_correct": 498,
+    "bag10_total": 636,
+    "bag50_auc": 0.9799687825182102,
+    "bag50_correct": 116,
+    "bag50_total": 124
+  },
+  "val": {
+    "trace_auc": 0.6210103970097256,
+    "bag10_auc": 0.829585798816568,
+    "bag10_correct": 96,
+    "bag10_total": 130,
+    "bag50_auc": 0.9583333333333334,
+    "bag50_correct": 22,
+    "bag50_total": 24
+  },
+  "test": {
+    "trace_auc": 0.6447139036701016,
+    "bag10_auc": 0.884765625,
+    "bag10_correct": 103,
+    "bag10_total": 128,
+    "bag50_auc": 1.0,
+    "bag50_correct": 21,
+    "bag50_total": 22
+  }
+}

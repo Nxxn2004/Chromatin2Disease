@@ -1,0 +1,48 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+rep  class  n  nodes  contacts  Rg(nm)  d(s=1) d(s=2) d(s=5) d(s=10) d(s=20) d(s=40)
+rep1 0 2687 42.6 146.3 400.0 212.9 253.9 306.0 357.5 440.5 518.5
+rep1 1 2687 42.6 130.0 414.1 232.9 275.5 329.8 383.2 455.8 532.0
+rep1: paired median log(Rg aux/untr) +0.032  AUC(Rg) 0.556  AUC(#contacts) 0.432
+rep2 0 1265 47.1 153.1 436.7 249.8 296.2 341.2 389.5 474.5 554.0
+rep2 1 1265 47.1 153.9 436.0 263.5 306.5 350.0 398.0 477.5 546.0
+rep2: paired median log(Rg aux/untr) -0.008  AUC(Rg) 0.495  AUC(#contacts) 0.502
+rep3 0 625 38.2 101.4 417.2 227.6 265.5 325.5 380.0 474.5 534.2
+rep3 1 625 38.2 103.2 419.6 231.9 270.2 328.2 379.0 465.2 531.5
+rep3: paired median log(Rg aux/untr) +0.021  AUC(Rg) 0.511  AUC(#contacts) 0.516
+rep1: |paired t| > 3 for 552 of 2485 pairs
+rep2: |paired t| > 3 for 113 of 2485 pairs
+rep3: |paired t| > 3 for 20 of 2420 pairs
+effect map (mean paired diff) correlation rep1-rep2: 0.530
+effect map (mean paired diff) correlation rep1-rep3: 0.200
+effect map (mean paired diff) correlation rep2-rep3: 0.221
+rep1 mean paired soft-contact diff by separation band: [2,5) -0.0433 [5,10) -0.0394 [10,20) -0.0248 [20,40) -0.0095 [40,73) -0.0097
+rep2 mean paired soft-contact diff by separation band: [2,5) -0.0227 [5,10) -0.0210 [10,20) -0.0073 [20,40) -0.0016 [40,73) +0.0061
+rep3 mean paired soft-contact diff by separation band: [2,5) -0.0036 [5,10) +0.0015 [10,20) +0.0093 [20,40) +0.0042 [40,73) -0.0036
+domain rep1 vs rest: soft-contact LR AUC 0.685, Rg alone AUC 0.419
+domain rep2 vs rest: soft-contact LR AUC 0.688, Rg alone AUC 0.597
+domain rep3 vs rest: soft-contact LR AUC 0.768, Rg alone AUC 0.502
+Traceback (most recent call last):
+  File "/Users/worrawat/Downloads/Stanford/Fall 2026/CS 224W/Chromatin2Disease/experiments/transfer/diag.py", line 110, in <module>
+    clf = LogisticRegression(C=C, max_iter=3000).fit(sc.transform(f(Xa[tr])), ya[tr])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/sklearn/base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py", line 1437, in fit
+    X, y = validate_data(
+           ^^^^^^^^^^^^^^
+  File "/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/sklearn/utils/validation.py", line 3058, in validate_data
+    X, y = check_X_y(X, y, **check_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/sklearn/utils/validation.py", line 1330, in check_X_y
+    X = check_array(
+        ^^^^^^^^^^^^
+  File "/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/sklearn/utils/validation.py", line 1090, in check_array
+    _assert_all_finite(
+  File "/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/sklearn/utils/validation.py", line 137, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/sklearn/utils/validation.py", line 186, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input X contains NaN.
+LogisticRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values

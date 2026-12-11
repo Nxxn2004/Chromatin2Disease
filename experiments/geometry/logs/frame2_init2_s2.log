@@ -1,0 +1,30 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+train: 8040 traces -> 3200 pairs, mean 43.1 shared loci, mean 136 contacts
+val: 1724 traces -> 660 pairs, mean 42.6 shared loci, mean 133 contacts
+test: 1724 traces -> 647 pairs, mean 42.9 shared loci, mean 134 contacts
+  init seed 2002 epoch  1 val 0.6082 (55s)
+  init seed 2002 epoch  2 val 0.6376 (58s)
+  init seed 2002 epoch  3 val 0.6529 (64s)
+  init seed 2002 epoch  4 val 0.6571 (56s)
+  init seed 2002 epoch  5 val 0.6609 (67s)
+  init seed 2002 epoch  6 val 0.6756 (78s)
+  init seed 2002 epoch  7 val 0.6809 (60s)
+  init seed 2002 epoch  8 val 0.6727 (49s)
+  init seed 2002 epoch  9 val 0.6850 (52s)
+  init seed 2002 epoch 10 val 0.6862 (51s)
+  init seed 2002 epoch 11 val 0.6820 (47s)
+  init seed 2002 epoch 12 val 0.6799 (50s)
+  init seed 2002 epoch 13 val 0.6645 (54s)
+  init seed 2002 epoch 14 val 0.6745 (59s)
+  init seed 2002 epoch 15 val 0.6530 (45s)
+  init seed 2002 epoch 16 val 0.6725 (42s)
+  init seed 2002 epoch 17 val 0.6694 (47s)
+  init seed 2002 epoch 18 val 0.6580 (47s)
+  init seed 2002 epoch 19 val 0.6649 (70s)
+  init seed 2002 epoch 20 val 0.6534 (56s)
+init 2: train 0.7914  val 0.6862  test 0.6838
+train trace_auc 0.791  bag10_auc 0.992  bag10_correct 610  bag10_total 638  bag50_auc 1.000  bag50_correct 124  bag50_total 124
+val   trace_auc 0.686  bag10_auc 0.940  bag10_correct 112  bag10_total 130  bag50_auc 0.986  bag50_correct 23  bag50_total 24
+test  trace_auc 0.684  bag10_auc 0.924  bag10_correct 105  bag10_total 128  bag50_auc 0.992  bag50_correct 21  bag50_total 22
+{"tag": "frame2_init2", "seed": 2, "minutes": 19.2, "train": 0.7914, "val": 0.6862, "test": 0.6838, "best_epochs": [10]}

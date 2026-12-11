@@ -1,0 +1,26 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+abl_cut238 s0 {"hidden": 32, "seg_layers": 0, "dom_layers": 1, "pool": "win", "win": 8, "K": null, "tau": 1.0, "pool_init": "win", "rel_cut": [150.0, 238.0, 400.0], "chain": true, "dom_rel_cut": [238.0], "dom_mode": "gcn", "dpair": false, "dpair_l2": 0.01, "seg_readout": true, "dom_readout": true, "dropout": 0.3, "in_drop": 0.1, "lr": 0.001, "wd": 0.01, "batch": 64, "epochs": 60, "patience": 10, "ent": 0.0, "smooth": 0.0, "levels": 1, "unet": false, "contact_rows": false, "vnode": false, "ins_w": 5, "inits": 1, "block": false, "block_readout": true, "branches": [{"pool": "win", "win": 4, "block": true, "dom_mode": "edge"}, {"pool": "win", "win": 8, "block": true, "dom_mode": "edge"}], "aux": 0.0, "stride": null, "node_drop": 0.0, "ema": 0.0, "jitter": 0.0, "init_offset": 0, "blk_ch": ["s238"], "pos_emb": true, "edge_upd": false, "seg_id": true, "use_geo": true}
+  ep  1 loss 0.6676 val 0.6358 (4.5s)
+  ep  2 loss 0.6637 val 0.6613 (4.4s)
+  ep  3 loss 0.6487 val 0.6959 (4.4s)
+  ep  4 loss 0.5837 val 0.7083 (4.1s)
+  ep  5 loss 0.7131 val 0.7133 (4.4s)
+  ep  6 loss 0.6642 val 0.7181 (4.1s)
+  ep  7 loss 0.5298 val 0.7172 (4.3s)
+  ep  8 loss 0.6137 val 0.7145 (5.5s)
+  ep  9 loss 0.6112 val 0.7174 (8.5s)
+  ep 10 loss 0.5681 val 0.7184 (8.2s)
+  ep 11 loss 0.5325 val 0.7160 (6.0s)
+  ep 12 loss 0.5092 val 0.7208 (4.7s)
+  ep 13 loss 0.5438 val 0.7160 (4.6s)
+  ep 14 loss 0.5360 val 0.7163 (3.7s)
+  ep 15 loss 0.5031 val 0.7199 (4.1s)
+  ep 16 loss 0.5897 val 0.7093 (4.3s)
+  ep 17 loss 0.5224 val 0.7110 (4.1s)
+  ep 18 loss 0.6062 val 0.7120 (4.1s)
+  ep 19 loss 0.5778 val 0.7062 (4.2s)
+  ep 20 loss 0.4221 val 0.6985 (3.9s)
+  ep 21 loss 0.4988 val 0.7067 (3.9s)
+  ep 22 loss 0.5710 val 0.7020 (3.9s)
+RESULT abl_cut238 s0 train 0.7923 val 0.7208 epochs [12] 110s

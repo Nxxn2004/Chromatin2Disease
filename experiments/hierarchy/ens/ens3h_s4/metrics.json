@@ -1,0 +1,20 @@
+{
+  "val": {
+    "trace_auc": 0.7377885034112354,
+    "bag10_auc": 0.9656804733727811,
+    "bag10_correct": 116,
+    "bag10_total": 130,
+    "bag50_auc": 1.0,
+    "bag50_correct": 24,
+    "bag50_total": 24
+  },
+  "test": {
+    "trace_auc": 0.7113434525059099,
+    "bag10_auc": 0.9501953125,
+    "bag10_correct": 110,
+    "bag10_total": 128,
+    "bag50_auc": 1.0,
+    "bag50_correct": 22,
+    "bag50_total": 22
+  }
+}

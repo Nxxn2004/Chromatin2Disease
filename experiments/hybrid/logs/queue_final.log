@@ -1,0 +1,2 @@
+finished resid_sage_x5 s4: val: 1724 traces -> 664 pairs, mean 42.7 shared loci, mean 133 contacts test: 1724 traces -> 662 pairs, mean 42.5 shared loci, mean 131 contacts val   trace 0.7340  bag10 0.9673  bag50 1.0000 test  trace 0.7025  bag10 0.9451  bag50 1.0000 
+finished resid_sage_x5 s3: val: 1724 traces -> 665 pairs, mean 42.6 shared loci, mean 131 contacts test: 1724 traces -> 668 pairs, mean 42.4 shared loci, mean 133 contacts val   trace 0.7225  bag10 0.9614  bag50 0.9931 test  trace 0.7182  bag10 0.9617  bag50 1.0000 

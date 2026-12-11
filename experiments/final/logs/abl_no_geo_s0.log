@@ -1,0 +1,27 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+abl_no_geo s0 {"hidden": 32, "seg_layers": 0, "dom_layers": 1, "pool": "win", "win": 8, "K": null, "tau": 1.0, "pool_init": "win", "rel_cut": [150.0, 238.0, 400.0], "chain": true, "dom_rel_cut": [150.0, 238.0, 400.0], "dom_mode": "gcn", "dpair": false, "dpair_l2": 0.01, "seg_readout": true, "dom_readout": true, "dropout": 0.3, "in_drop": 0.1, "lr": 0.001, "wd": 0.01, "batch": 64, "epochs": 60, "patience": 10, "ent": 0.0, "smooth": 0.0, "levels": 1, "unet": false, "contact_rows": false, "vnode": false, "ins_w": 5, "inits": 1, "block": false, "block_readout": true, "branches": [{"pool": "win", "win": 4, "block": true, "dom_mode": "edge"}, {"pool": "win", "win": 8, "block": true, "dom_mode": "edge"}], "aux": 0.0, "stride": null, "node_drop": 0.0, "ema": 0.0, "jitter": 0.0, "init_offset": 0, "blk_ch": ["s238"], "pos_emb": true, "edge_upd": false, "seg_id": true, "use_geo": false}
+  ep  1 loss 0.7118 val 0.6263 (5.4s)
+  ep  2 loss 0.6509 val 0.6423 (4.2s)
+  ep  3 loss 0.6394 val 0.6764 (4.6s)
+  ep  4 loss 0.6173 val 0.6988 (4.9s)
+  ep  5 loss 0.6324 val 0.7042 (5.0s)
+  ep  6 loss 0.6228 val 0.7059 (4.7s)
+  ep  7 loss 0.6041 val 0.7114 (4.3s)
+  ep  8 loss 0.5519 val 0.7114 (4.5s)
+  ep  9 loss 0.6805 val 0.7120 (4.5s)
+  ep 10 loss 0.5385 val 0.7149 (4.1s)
+  ep 11 loss 0.6052 val 0.7124 (4.3s)
+  ep 12 loss 0.5907 val 0.7142 (3.9s)
+  ep 13 loss 0.6012 val 0.7156 (4.3s)
+  ep 14 loss 0.5681 val 0.7123 (5.6s)
+  ep 15 loss 0.5839 val 0.7075 (10.1s)
+  ep 16 loss 0.4852 val 0.7113 (5.0s)
+  ep 17 loss 0.6274 val 0.7099 (4.1s)
+  ep 18 loss 0.6083 val 0.7081 (4.4s)
+  ep 19 loss 0.6410 val 0.7106 (4.9s)
+  ep 20 loss 0.5049 val 0.7056 (5.6s)
+  ep 21 loss 0.6365 val 0.7054 (5.1s)
+  ep 22 loss 0.4803 val 0.7015 (4.6s)
+  ep 23 loss 0.6153 val 0.6990 (4.8s)
+RESULT abl_no_geo s0 train 0.7737 val 0.7156 epochs [13] 121s

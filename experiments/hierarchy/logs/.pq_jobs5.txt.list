@@ -1,0 +1,7 @@
+pnb4_8|1||
+nb4_attn|2||
+pnb4_8|2||
+nb4|2||
+nb4|0|{"dropout":0.5,"wd":0.05}|nb4_reg
+nb4|0|{"blk_ch":["s150","s238","s400"]}|nb4_mc
+nb4|0|{"blk_ch":["s238","logd"]}|nb4_ld

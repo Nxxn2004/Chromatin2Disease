@@ -1,0 +1,35 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+train: 7834 traces -> 3359 pairs, mean 44.0 shared loci, mean 143 contacts
+val: 1383 traces -> 583 pairs, mean 43.3 shared loci, mean 137 contacts
+test: 2271 traces -> 625 pairs, mean 38.2 shared loci, mean 102 contacts
+epoch   1  loss 0.6852  val trace AUC 0.5670
+epoch   2  loss 0.6796  val trace AUC 0.5887
+epoch   3  loss 0.6951  val trace AUC 0.6269
+epoch   4  loss 0.6283  val trace AUC 0.6467
+epoch   5  loss 0.6201  val trace AUC 0.6620
+epoch   6  loss 0.6105  val trace AUC 0.6695
+epoch   7  loss 0.6526  val trace AUC 0.6791
+epoch   8  loss 0.6378  val trace AUC 0.6869
+epoch   9  loss 0.6299  val trace AUC 0.6850
+epoch  10  loss 0.6739  val trace AUC 0.6943
+epoch  11  loss 0.6888  val trace AUC 0.6979
+epoch  12  loss 0.5993  val trace AUC 0.6989
+epoch  13  loss 0.7191  val trace AUC 0.7015
+epoch  14  loss 0.5724  val trace AUC 0.7015
+epoch  15  loss 0.5080  val trace AUC 0.7036
+epoch  16  loss 0.6109  val trace AUC 0.7046
+epoch  17  loss 0.6027  val trace AUC 0.7035
+epoch  18  loss 0.5815  val trace AUC 0.7046
+epoch  19  loss 0.5965  val trace AUC 0.7014
+epoch  20  loss 0.5502  val trace AUC 0.6997
+epoch  21  loss 0.4783  val trace AUC 0.7016
+epoch  22  loss 0.4963  val trace AUC 0.6985
+epoch  23  loss 0.5548  val trace AUC 0.6936
+epoch  24  loss 0.4751  val trace AUC 0.7020
+epoch  25  loss 0.6885  val trace AUC 0.7017
+epoch  26  loss 0.4016  val trace AUC 0.6964
+train trace_auc 0.771  bag10_auc 0.986  bag10_correct 627  bag10_total 670  bag50_auc 1.000  bag50_correct 132  bag50_total 132
+val   trace_auc 0.705  bag10_auc 0.938  bag10_correct 97  bag10_total 114  bag50_auc 1.000  bag50_correct 20  bag50_total 20
+test  trace_auc 0.573  bag10_auc 0.720  bag10_correct 78  bag10_total 124  bag50_auc 0.903  bag50_correct 17  bag50_total 24
+saved to runs/pair_rep3

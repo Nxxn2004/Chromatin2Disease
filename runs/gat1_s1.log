@@ -1,0 +1,30 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+train: 8040 traces -> 3183 pairs, mean 43.1 shared loci, mean 137 contacts
+val: 1724 traces -> 670 pairs, mean 42.2 shared loci, mean 130 contacts
+test: 1724 traces -> 663 pairs, mean 42.7 shared loci, mean 134 contacts
+epoch   1  loss 0.6896  val trace AUC 0.5556
+epoch   2  loss 0.8452  val trace AUC 0.5533
+epoch   3  loss 0.7044  val trace AUC 0.5845
+epoch   4  loss 0.7482  val trace AUC 0.5881
+epoch   5  loss 0.6464  val trace AUC 0.5877
+epoch   6  loss 0.5953  val trace AUC 0.6018
+epoch   7  loss 0.6363  val trace AUC 0.5931
+epoch   8  loss 0.5620  val trace AUC 0.5996
+epoch   9  loss 0.6818  val trace AUC 0.6024
+epoch  10  loss 0.6866  val trace AUC 0.5982
+epoch  11  loss 0.6694  val trace AUC 0.5942
+epoch  12  loss 0.5159  val trace AUC 0.5999
+epoch  13  loss 0.7750  val trace AUC 0.6001
+epoch  14  loss 0.7291  val trace AUC 0.5956
+epoch  15  loss 0.6839  val trace AUC 0.6007
+epoch  16  loss 0.6904  val trace AUC 0.5988
+epoch  17  loss 0.6410  val trace AUC 0.5971
+epoch  18  loss 0.7143  val trace AUC 0.5873
+epoch  19  loss 0.9645  val trace AUC 0.5895
+epoch  20  loss 0.6352  val trace AUC 0.5949
+epoch  21  loss 0.5151  val trace AUC 0.5969
+train trace_auc 0.683  bag10_auc 0.928  bag10_correct 522  bag10_total 634  bag50_auc 0.999  bag50_correct 118  bag50_total 124
+val   trace_auc 0.602  bag10_auc 0.796  bag10_correct 94  bag10_total 130  bag50_auc 0.993  bag50_correct 21  bag50_total 24
+test  trace_auc 0.621  bag10_auc 0.829  bag10_correct 84  bag10_total 130  bag50_auc 0.986  bag50_correct 19  bag50_total 24
+saved to runs/gat1_s1

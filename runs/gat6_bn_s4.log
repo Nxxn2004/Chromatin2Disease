@@ -1,0 +1,56 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+train: 8040 traces -> 3189 pairs, mean 43.1 shared loci, mean 137 contacts
+val: 1724 traces -> 664 pairs, mean 42.7 shared loci, mean 133 contacts
+test: 1724 traces -> 662 pairs, mean 42.5 shared loci, mean 131 contacts
+epoch   1  loss 0.6994  val trace AUC 0.5695
+epoch   2  loss 0.6738  val trace AUC 0.5577
+epoch   3  loss 0.6778  val trace AUC 0.5520
+epoch   4  loss 0.6788  val trace AUC 0.5582
+epoch   5  loss 0.7424  val trace AUC 0.5527
+epoch   6  loss 0.6458  val trace AUC 0.5734
+epoch   7  loss 0.6401  val trace AUC 0.5654
+epoch   8  loss 0.8033  val trace AUC 0.5674
+epoch   9  loss 0.6277  val trace AUC 0.5846
+epoch  10  loss 0.6899  val trace AUC 0.5652
+epoch  11  loss 0.7159  val trace AUC 0.5706
+epoch  12  loss 0.6703  val trace AUC 0.5647
+epoch  13  loss 0.6397  val trace AUC 0.5701
+epoch  14  loss 0.6680  val trace AUC 0.5796
+epoch  15  loss 0.7087  val trace AUC 0.5684
+epoch  16  loss 0.7129  val trace AUC 0.5885
+epoch  17  loss 0.7283  val trace AUC 0.5824
+epoch  18  loss 0.6591  val trace AUC 0.5771
+epoch  19  loss 0.6435  val trace AUC 0.5937
+epoch  20  loss 0.6964  val trace AUC 0.5754
+epoch  21  loss 0.6030  val trace AUC 0.5870
+epoch  22  loss 0.6799  val trace AUC 0.5854
+epoch  23  loss 0.6197  val trace AUC 0.5855
+epoch  24  loss 0.6372  val trace AUC 0.5886
+epoch  25  loss 0.6210  val trace AUC 0.5864
+epoch  26  loss 0.6574  val trace AUC 0.6000
+epoch  27  loss 0.6184  val trace AUC 0.5923
+epoch  28  loss 0.6227  val trace AUC 0.6068
+epoch  29  loss 0.6192  val trace AUC 0.5861
+epoch  30  loss 0.7157  val trace AUC 0.5855
+epoch  31  loss 0.5928  val trace AUC 0.5783
+epoch  32  loss 0.5815  val trace AUC 0.5732
+epoch  33  loss 0.6524  val trace AUC 0.5919
+epoch  34  loss 0.6295  val trace AUC 0.5878
+epoch  35  loss 0.6888  val trace AUC 0.6073
+epoch  36  loss 0.9318  val trace AUC 0.5990
+epoch  37  loss 0.6082  val trace AUC 0.6040
+epoch  38  loss 0.6484  val trace AUC 0.5859
+epoch  39  loss 0.4689  val trace AUC 0.5974
+epoch  40  loss 0.6121  val trace AUC 0.5971
+epoch  41  loss 0.6808  val trace AUC 0.5872
+epoch  42  loss 0.7584  val trace AUC 0.6058
+epoch  43  loss 0.5865  val trace AUC 0.5916
+epoch  44  loss 0.6646  val trace AUC 0.5893
+epoch  45  loss 0.6349  val trace AUC 0.5884
+epoch  46  loss 0.6507  val trace AUC 0.5902
+epoch  47  loss 0.7532  val trace AUC 0.5992
+train trace_auc 0.727  bag10_auc 0.966  bag10_correct 551  bag10_total 636  bag50_auc 1.000  bag50_correct 121  bag50_total 124
+val   trace_auc 0.607  bag10_auc 0.809  bag10_correct 92  bag10_total 130  bag50_auc 0.979  bag50_correct 19  bag50_total 24
+test  trace_auc 0.598  bag10_auc 0.826  bag10_correct 91  bag10_total 128  bag50_auc 0.967  bag50_correct 17  bag50_total 22
+saved to runs/gat6_bn_s4

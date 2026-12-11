@@ -1,0 +1,248 @@
+{
+  "rows": [
+    {
+      "split": "s0",
+      "val_trace": 0.6903443526170798,
+      "test": {
+        "trace_auc": 0.6811379554362027,
+        "bag10_auc": 0.92626953125,
+        "bag10_correct": 64,
+        "bag10_total": 128,
+        "bag50_auc": 0.9917355371900827,
+        "bag50_correct": 11,
+        "bag50_total": 22
+      },
+      "cutoff": {
+        "cutoff": 7.245073318481445,
+        "source": "val bag10 (chromatin2disease.train.bags, seed 0)",
+        "test_bag10_correct_at_cutoff": 107,
+        "test_bag10_correct_at_0": 64,
+        "test_bag10_total": 128,
+        "test_bag50_correct_at_cutoff": 21,
+        "test_bag50_correct_at_0": 11,
+        "test_bag50_total": 22
+      },
+      "best_epochs": [
+        5,
+        4,
+        6
+      ]
+    },
+    {
+      "split": "s1",
+      "val_trace": 0.6844018712408109,
+      "test": {
+        "trace_auc": 0.6617186380295242,
+        "bag10_auc": 0.9084023668639054,
+        "bag10_correct": 65,
+        "bag10_total": 130,
+        "bag50_auc": 1.0,
+        "bag50_correct": 12,
+        "bag50_total": 24
+      },
+      "cutoff": {
+        "cutoff": 10.58248519897461,
+        "source": "val bag10 (chromatin2disease.train.bags, seed 0)",
+        "test_bag10_correct_at_cutoff": 105,
+        "test_bag10_correct_at_0": 65,
+        "test_bag10_total": 130,
+        "test_bag50_correct_at_cutoff": 23,
+        "test_bag50_correct_at_0": 12,
+        "test_bag50_total": 24
+      },
+      "best_epochs": [
+        8,
+        5,
+        6
+      ]
+    },
+    {
+      "split": "s2",
+      "val_trace": 0.6693044077134986,
+      "test": {
+        "trace_auc": 0.6577426667845173,
+        "bag10_auc": 0.890869140625,
+        "bag10_correct": 64,
+        "bag10_total": 128,
+        "bag50_auc": 0.9752066115702479,
+        "bag50_correct": 11,
+        "bag50_total": 22
+      },
+      "cutoff": {
+        "cutoff": 15.024221420288086,
+        "source": "val bag10 (chromatin2disease.train.bags, seed 0)",
+        "test_bag10_correct_at_cutoff": 106,
+        "test_bag10_correct_at_0": 64,
+        "test_bag10_total": 128,
+        "test_bag50_correct_at_cutoff": 20,
+        "test_bag50_correct_at_0": 11,
+        "test_bag50_total": 22
+      },
+      "best_epochs": [
+        5,
+        5,
+        7
+      ]
+    },
+    {
+      "split": "s3",
+      "val_trace": 0.671434224659393,
+      "test": {
+        "trace_auc": 0.6949939940478325,
+        "bag10_auc": 0.9427218934911243,
+        "bag10_correct": 65,
+        "bag10_total": 130,
+        "bag50_auc": 1.0,
+        "bag50_correct": 11,
+        "bag50_total": 22
+      },
+      "cutoff": {
+        "cutoff": -9.913483619689941,
+        "source": "val bag10 (chromatin2disease.train.bags, seed 0)",
+        "test_bag10_correct_at_cutoff": 116,
+        "test_bag10_correct_at_0": 65,
+        "test_bag10_total": 130,
+        "test_bag50_correct_at_cutoff": 22,
+        "test_bag50_correct_at_0": 11,
+        "test_bag50_total": 22
+      },
+      "best_epochs": [
+        6,
+        5,
+        6
+      ]
+    },
+    {
+      "split": "s4",
+      "val_trace": 0.6841046414573959,
+      "test": {
+        "trace_auc": 0.6839135276238808,
+        "bag10_auc": 0.9248046875,
+        "bag10_correct": 71,
+        "bag10_total": 128,
+        "bag50_auc": 1.0,
+        "bag50_correct": 11,
+        "bag50_total": 22
+      },
+      "cutoff": {
+        "cutoff": 2.6770405769348145,
+        "source": "val bag10 (chromatin2disease.train.bags, seed 0)",
+        "test_bag10_correct_at_cutoff": 105,
+        "test_bag10_correct_at_0": 71,
+        "test_bag10_total": 128,
+        "test_bag50_correct_at_cutoff": 21,
+        "test_bag50_correct_at_0": 11,
+        "test_bag50_total": 22
+      },
+      "best_epochs": [
+        4,
+        5,
+        5
+      ]
+    },
+    {
+      "split": "rep1",
+      "val_trace": 0.6185526600346021,
+      "test": {
+        "trace_auc": 0.6288441127655812,
+        "bag10_auc": 0.8541573847182,
+        "bag10_correct": 268,
+        "bag10_total": 536,
+        "bag50_auc": 0.9946600213599146,
+        "bag50_correct": 53,
+        "bag50_total": 106
+      },
+      "cutoff": {
+        "cutoff": -8.358907699584961,
+        "source": "val bag10 (chromatin2disease.train.bags, seed 0)",
+        "test_bag10_correct_at_cutoff": 423,
+        "test_bag10_correct_at_0": 268,
+        "test_bag10_total": 536,
+        "test_bag50_correct_at_cutoff": 100,
+        "test_bag50_correct_at_0": 53,
+        "test_bag50_total": 106
+      },
+      "best_epochs": [
+        9,
+        8,
+        8
+      ]
+    },
+    {
+      "split": "rep2",
+      "val_trace": 0.6810458072058667,
+      "test": {
+        "trace_auc": 0.6265350185130216,
+        "bag10_auc": 0.8211766187956665,
+        "bag10_correct": 126,
+        "bag10_total": 252,
+        "bag50_auc": 0.9744,
+        "bag50_correct": 25,
+        "bag50_total": 50
+      },
+      "cutoff": {
+        "cutoff": 5.5615129470825195,
+        "source": "val bag10 (chromatin2disease.train.bags, seed 0)",
+        "test_bag10_correct_at_cutoff": 181,
+        "test_bag10_correct_at_0": 126,
+        "test_bag10_total": 252,
+        "test_bag50_correct_at_cutoff": 35,
+        "test_bag50_correct_at_0": 25,
+        "test_bag50_total": 50
+      },
+      "best_epochs": [
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "split": "rep3",
+      "val_trace": 0.6971805501207746,
+      "test": {
+        "trace_auc": 0.59017984,
+        "bag10_auc": 0.7546826222684704,
+        "bag10_correct": 62,
+        "bag10_total": 124,
+        "bag50_auc": 0.9652777777777778,
+        "bag50_correct": 12,
+        "bag50_total": 24
+      },
+      "cutoff": {
+        "cutoff": 8.00210952758789,
+        "source": "val bag10 (chromatin2disease.train.bags, seed 0)",
+        "test_bag10_correct_at_cutoff": 75,
+        "test_bag10_correct_at_0": 62,
+        "test_bag10_total": 124,
+        "test_bag50_correct_at_cutoff": 13,
+        "test_bag50_correct_at_0": 12,
+        "test_bag50_total": 24
+      },
+      "best_epochs": [
+        5,
+        5,
+        8
+      ]
+    }
+  ],
+  "compare": {
+    "s0": {
+      "baseline:contact": "test trace AUC  A 0.681  B 0.701  A - B -0.020 (95% CI -0.038 to -0.004)  | B test bag10 0.937 (113/128) bag50 1.000 (22/22)"
+    },
+    "s1": {
+      "baseline:contact": "test trace AUC  A 0.662  B 0.692  A - B -0.031 (95% CI -0.049 to -0.014)  | B test bag10 0.942 (111/130) bag50 1.000 (24/24)"
+    },
+    "s2": {
+      "baseline:contact": "test trace AUC  A 0.658  B 0.693  A - B -0.035 (95% CI -0.053 to -0.018)  | B test bag10 0.938 (110/128) bag50 0.992 (20/22)"
+    },
+    "s3": {
+      "baseline:contact": "test trace AUC  A 0.695  B 0.707  A - B -0.012 (95% CI -0.029 to +0.005)  | B test bag10 0.946 (109/130) bag50 1.000 (22/22)"
+    },
+    "s4": {
+      "baseline:contact": "test trace AUC  A 0.684  B 0.700  A - B -0.016 (95% CI -0.032 to +0.001)  | B test bag10 0.926 (107/128) bag50 0.992 (21/22)"
+    },
+    "rep3": {
+      "baseline:contact": "test trace AUC  A 0.590  B 0.598  A - B -0.008 (95% CI -0.029 to +0.014)  | B test bag10 0.771 (82/124) bag50 0.924 (18/24)"
+    }
+  }
+}

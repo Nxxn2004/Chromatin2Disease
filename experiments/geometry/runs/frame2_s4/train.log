@@ -1,0 +1,25 @@
+  init seed 4000 epoch  1 val 0.6235 (24s)
+  init seed 4000 epoch  2 val 0.6508 (27s)
+  init seed 4000 epoch  3 val 0.6693 (25s)
+  init seed 4000 epoch  4 val 0.6843 (25s)
+  init seed 4000 epoch  5 val 0.6954 (25s)
+  init seed 4000 epoch  6 val 0.6928 (23s)
+  init seed 4000 epoch  7 val 0.7006 (18s)
+  init seed 4000 epoch  8 val 0.6981 (20s)
+  init seed 4000 epoch  9 val 0.6950 (24s)
+  init seed 4000 epoch 10 val 0.7019 (26s)
+  init seed 4000 epoch 11 val 0.6945 (20s)
+  init seed 4000 epoch 12 val 0.6971 (25s)
+  init seed 4000 epoch 13 val 0.6938 (23s)
+  init seed 4000 epoch 14 val 0.6861 (23s)
+  init seed 4000 epoch 15 val 0.6789 (32s)
+  init seed 4000 epoch 16 val 0.6884 (22s)
+  init seed 4000 epoch 17 val 0.6764 (28s)
+  init seed 4000 epoch 18 val 0.6691 (38s)
+  init seed 4000 epoch 19 val 0.6684 (42s)
+  init seed 4000 epoch 20 val 0.6785 (24s)
+init 0: train 0.8093  val 0.7019  test 0.6876
+train trace_auc 0.809  bag10_auc 0.995  bag10_correct 596  bag10_total 636  bag50_auc 1.000  bag50_correct 124  bag50_total 124
+val   trace_auc 0.702  bag10_auc 0.945  bag10_correct 108  bag10_total 130  bag50_auc 1.000  bag50_correct 22  bag50_total 24
+test  trace_auc 0.688  bag10_auc 0.931  bag10_correct 103  bag10_total 128  bag50_auc 1.000  bag50_correct 19  bag50_total 22
+{"tag": "frame2", "seed": 4, "minutes": 8.8, "train": 0.8093, "val": 0.7019, "test": 0.6876, "best_epochs": [10]}

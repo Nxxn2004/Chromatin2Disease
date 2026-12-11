@@ -1,0 +1,4 @@
+== seed 0 (experiments/pretrain/verify/runs/audit2_augdrop3_tta8_s0)
+vs contact LR: test trace AUC  A 0.702  B 0.701  A - B +0.000 (95% CI -0.022 to +0.021)
+== seed 3 (experiments/pretrain/verify/runs/audit2_augdrop3_tta8_s3)
+vs contact LR: test trace AUC  A 0.731  B 0.707  A - B +0.024 (95% CI +0.005 to +0.044)

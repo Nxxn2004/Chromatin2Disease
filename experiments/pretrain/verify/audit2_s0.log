@@ -1,0 +1,32 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+train: 8040 traces -> 3191 pairs, mean 43.1 shared loci, mean 136 contacts
+val: 1724 traces -> 660 pairs, mean 42.5 shared loci, mean 134 contacts
+test: 1724 traces -> 664 pairs, mean 42.8 shared loci, mean 134 contacts
+epoch   1  loss 0.7484  val trace AUC 0.6246  9s
+epoch   2  loss 0.6721  val trace AUC 0.6357  8s
+epoch   3  loss 0.6467  val trace AUC 0.6747  8s
+epoch   4  loss 0.7583  val trace AUC 0.6874  8s
+epoch   5  loss 0.6906  val trace AUC 0.6886  8s
+epoch   6  loss 0.6137  val trace AUC 0.7015  10s
+epoch   7  loss 0.6137  val trace AUC 0.7089  11s
+epoch   8  loss 0.7307  val trace AUC 0.7120  14s
+epoch   9  loss 0.6074  val trace AUC 0.7070  21s
+epoch  10  loss 0.6419  val trace AUC 0.7222  42s
+epoch  11  loss 0.5498  val trace AUC 0.7156  86s
+epoch  12  loss 0.7092  val trace AUC 0.7194  78s
+epoch  13  loss 0.7537  val trace AUC 0.7232  89s
+epoch  14  loss 0.7128  val trace AUC 0.7170  74s
+epoch  15  loss 0.6238  val trace AUC 0.7131  83s
+epoch  16  loss 0.5932  val trace AUC 0.7112  65s
+epoch  17  loss 0.5345  val trace AUC 0.7204  73s
+epoch  18  loss 0.6758  val trace AUC 0.7147  58s
+epoch  19  loss 0.6648  val trace AUC 0.7067  74s
+epoch  20  loss 0.5876  val trace AUC 0.7043  61s
+epoch  21  loss 0.4105  val trace AUC 0.7196  63s
+epoch  22  loss 0.4252  val trace AUC 0.7019  65s
+epoch  23  loss 0.4498  val trace AUC 0.7058  49s
+train trace_auc 0.784  bag10_auc 0.989  bag10_correct 597  bag10_total 636  bag50_auc 1.000  bag50_correct 124  bag50_total 124
+val   trace_auc 0.728  bag10_auc 0.962  bag10_correct 115  bag10_total 128  bag50_auc 1.000  bag50_correct 22  bag50_total 22
+test  trace_auc 0.702  bag10_auc 0.917  bag10_correct 109  bag10_total 128  bag50_auc 0.983  bag50_correct 20  bag50_total 22
+plain (no TTA): train 0.7862  val 0.7232  test 0.7012

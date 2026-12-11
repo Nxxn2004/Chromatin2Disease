@@ -1,0 +1,35 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+train: 7834 traces -> 3359 pairs, mean 44.0 shared loci, mean 143 contacts
+val: 1383 traces -> 583 pairs, mean 43.3 shared loci, mean 137 contacts
+test: 2271 traces -> 625 pairs, mean 38.2 shared loci, mean 102 contacts
+epoch   1  loss 0.6771  val trace AUC 0.5678
+epoch   2  loss 0.6871  val trace AUC 0.5697
+epoch   3  loss 0.6543  val trace AUC 0.5951
+epoch   4  loss 0.6545  val trace AUC 0.5984
+epoch   5  loss 0.7197  val trace AUC 0.6120
+epoch   6  loss 0.6610  val trace AUC 0.6170
+epoch   7  loss 0.6587  val trace AUC 0.6074
+epoch   8  loss 0.7002  val trace AUC 0.6292
+epoch   9  loss 0.7829  val trace AUC 0.6109
+epoch  10  loss 0.6681  val trace AUC 0.5957
+epoch  11  loss 0.7172  val trace AUC 0.6285
+epoch  12  loss 0.6684  val trace AUC 0.6203
+epoch  13  loss 0.6114  val trace AUC 0.6275
+epoch  14  loss 0.8539  val trace AUC 0.6459
+epoch  15  loss 0.6398  val trace AUC 0.6360
+epoch  16  loss 0.6398  val trace AUC 0.6415
+epoch  17  loss 0.6985  val trace AUC 0.6383
+epoch  18  loss 0.8228  val trace AUC 0.6337
+epoch  19  loss 0.6091  val trace AUC 0.6287
+epoch  20  loss 0.6753  val trace AUC 0.6284
+epoch  21  loss 0.4525  val trace AUC 0.6232
+epoch  22  loss 0.5374  val trace AUC 0.6128
+epoch  23  loss 0.8440  val trace AUC 0.6144
+epoch  24  loss 0.7357  val trace AUC 0.6149
+epoch  25  loss 0.7366  val trace AUC 0.6389
+epoch  26  loss 0.6352  val trace AUC 0.6122
+train trace_auc 0.730  bag10_auc 0.970  bag10_correct 567  bag10_total 670  bag50_auc 1.000  bag50_correct 125  bag50_total 132
+val   trace_auc 0.646  bag10_auc 0.886  bag10_correct 83  bag10_total 114  bag50_auc 1.000  bag50_correct 16  bag50_total 20
+test  trace_auc 0.535  bag10_auc 0.614  bag10_correct 64  bag10_total 124  bag50_auc 0.833  bag50_correct 12  bag50_total 24
+saved to runs/gat_rep3

@@ -1,0 +1,95 @@
+/Users/worrawat/.miniconda3/envs/chromatin2disease/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+train: 8040 traces -> 3200 pairs, mean 43.1 shared loci, mean 136 contacts
+val: 1724 traces -> 660 pairs, mean 42.6 shared loci, mean 133 contacts
+test: 1724 traces -> 647 pairs, mean 42.9 shared loci, mean 134 contacts
+init 0 epoch 0 val 0.6891
+init 0 epoch   1 loss 0.6114 val 0.6933 (18s)
+init 0 epoch   2 loss 0.6595 val 0.6956 (15s)
+init 0 epoch   3 loss 0.6494 val 0.6966 (12s)
+init 0 epoch   4 loss 0.6422 val 0.7011 (14s)
+init 0 epoch   5 loss 0.5952 val 0.6998 (12s)
+init 0 epoch   6 loss 0.5933 val 0.7022 (12s)
+init 0 epoch   7 loss 0.6450 val 0.7034 (12s)
+init 0 epoch   8 loss 0.6878 val 0.6983 (11s)
+init 0 epoch   9 loss 0.6472 val 0.7010 (12s)
+init 0 epoch  10 loss 0.5679 val 0.6970 (16s)
+init 0 epoch  11 loss 0.5855 val 0.6969 (11s)
+init 0 epoch  12 loss 0.4070 val 0.6946 (14s)
+init 0 epoch  13 loss 0.3550 val 0.6946 (11s)
+init 0 epoch  14 loss 0.5306 val 0.6880 (14s)
+init 0 epoch  15 loss 0.5284 val 0.6889 (15s)
+init 0: best epoch 7 val 0.7034
+init 1 epoch 0 val 0.6891
+init 1 epoch   1 loss 0.6450 val 0.6914 (21s)
+init 1 epoch   2 loss 0.5900 val 0.6931 (10s)
+init 1 epoch   3 loss 0.6598 val 0.6962 (17s)
+init 1 epoch   4 loss 0.5440 val 0.6942 (14s)
+init 1 epoch   5 loss 0.5747 val 0.6978 (13s)
+init 1 epoch   6 loss 0.7100 val 0.6965 (13s)
+init 1 epoch   7 loss 0.7157 val 0.6936 (20s)
+init 1 epoch   8 loss 0.5867 val 0.6893 (13s)
+init 1 epoch   9 loss 0.7158 val 0.6908 (15s)
+init 1 epoch  10 loss 0.5603 val 0.6939 (12s)
+init 1 epoch  11 loss 0.6099 val 0.6995 (18s)
+init 1 epoch  12 loss 0.6271 val 0.6904 (23s)
+init 1 epoch  13 loss 0.4812 val 0.6862 (13s)
+init 1 epoch  14 loss 0.5564 val 0.6876 (14s)
+init 1 epoch  15 loss 0.6660 val 0.6770 (14s)
+init 1 epoch  16 loss 0.5875 val 0.6737 (11s)
+init 1 epoch  17 loss 0.6243 val 0.6798 (10s)
+init 1 epoch  18 loss 0.4897 val 0.6676 (13s)
+init 1 epoch  19 loss 0.5476 val 0.6749 (27s)
+init 1: best epoch 11 val 0.6995
+init 2 epoch 0 val 0.6891
+init 2 epoch   1 loss 0.6535 val 0.6900 (19s)
+init 2 epoch   2 loss 0.6510 val 0.6942 (13s)
+init 2 epoch   3 loss 0.6476 val 0.6967 (11s)
+init 2 epoch   4 loss 0.7081 val 0.6963 (8s)
+init 2 epoch   5 loss 0.5800 val 0.6992 (9s)
+init 2 epoch   6 loss 0.6567 val 0.6975 (12s)
+init 2 epoch   7 loss 0.6325 val 0.7013 (12s)
+init 2 epoch   8 loss 0.5179 val 0.6998 (13s)
+init 2 epoch   9 loss 0.5635 val 0.7009 (12s)
+init 2 epoch  10 loss 0.7376 val 0.6997 (10s)
+init 2 epoch  11 loss 0.5396 val 0.6913 (8s)
+init 2 epoch  12 loss 0.5970 val 0.6943 (8s)
+init 2 epoch  13 loss 0.6336 val 0.6894 (9s)
+init 2 epoch  14 loss 0.6446 val 0.6866 (7s)
+init 2 epoch  15 loss 0.5935 val 0.6831 (8s)
+init 2: best epoch 7 val 0.7013
+init 3 epoch 0 val 0.6891
+init 3 epoch   1 loss 0.6307 val 0.6899 (7s)
+init 3 epoch   2 loss 0.6476 val 0.6950 (7s)
+init 3 epoch   3 loss 0.5543 val 0.7021 (6s)
+init 3 epoch   4 loss 0.7542 val 0.7051 (7s)
+init 3 epoch   5 loss 0.6577 val 0.7055 (7s)
+init 3 epoch   6 loss 0.5605 val 0.7058 (7s)
+init 3 epoch   7 loss 0.6454 val 0.7051 (7s)
+init 3 epoch   8 loss 0.5980 val 0.6968 (7s)
+init 3 epoch   9 loss 0.6983 val 0.6970 (7s)
+init 3 epoch  10 loss 0.6105 val 0.7010 (7s)
+init 3 epoch  11 loss 0.5635 val 0.6945 (7s)
+init 3 epoch  12 loss 0.5317 val 0.6921 (7s)
+init 3 epoch  13 loss 0.5674 val 0.6927 (7s)
+init 3 epoch  14 loss 0.6180 val 0.6917 (7s)
+init 3: best epoch 6 val 0.7058
+init 4 epoch 0 val 0.6891
+init 4 epoch   1 loss 0.6989 val 0.6920 (7s)
+init 4 epoch   2 loss 0.5736 val 0.6938 (7s)
+init 4 epoch   3 loss 0.6224 val 0.6947 (7s)
+init 4 epoch   4 loss 0.6515 val 0.6927 (8s)
+init 4 epoch   5 loss 0.6780 val 0.7014 (7s)
+init 4 epoch   6 loss 0.6220 val 0.6967 (8s)
+init 4 epoch   7 loss 0.6496 val 0.6990 (8s)
+init 4 epoch   8 loss 0.5765 val 0.6996 (7s)
+init 4 epoch   9 loss 0.6033 val 0.6966 (8s)
+init 4 epoch  10 loss 0.5244 val 0.6986 (8s)
+init 4 epoch  11 loss 0.6872 val 0.6985 (8s)
+init 4 epoch  12 loss 0.6863 val 0.6988 (8s)
+init 4 epoch  13 loss 0.4999 val 0.6928 (7s)
+init 4: best epoch 5 val 0.7014
+train trace 0.7684  bag10 0.9870  bag50 1.0000
+val   trace 0.7092  bag10 0.9529  bag50 0.9861
+test  trace 0.7066  bag10 0.9517  bag50 1.0000
+done in 919s

@@ -1,0 +1,5 @@
+RESULT pnb4_8 s3 train 0.8101 val 0.7105 epochs [15] 192s
+RESULT pnb4_8 s4 train 0.8092 val 0.7237 epochs [14] 183s
+RESULT pnb4_8 rep3 train 0.7878 val 0.7261 epochs [9] 166s
+RESULT pnb4_8_repro s0 train 0.7768 val 0.7278 epochs [10] 145s
+DONE jobs_final.txt

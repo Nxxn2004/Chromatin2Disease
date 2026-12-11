@@ -1,0 +1,71 @@
+{
+  "hidden": 32,
+  "seg_layers": 0,
+  "dom_layers": 1,
+  "pool": "win",
+  "win": 8,
+  "K": null,
+  "tau": 1.0,
+  "pool_init": "win",
+  "rel_cut": [
+    150.0,
+    238.0,
+    400.0
+  ],
+  "chain": true,
+  "dom_rel_cut": [
+    150.0,
+    238.0,
+    400.0
+  ],
+  "dom_mode": "gcn",
+  "dpair": false,
+  "dpair_l2": 0.01,
+  "seg_readout": true,
+  "dom_readout": true,
+  "dropout": 0.3,
+  "in_drop": 0.1,
+  "lr": 0.001,
+  "wd": 0.01,
+  "batch": 64,
+  "epochs": 60,
+  "patience": 10,
+  "ent": 0.0,
+  "smooth": 0.0,
+  "levels": 1,
+  "unet": false,
+  "contact_rows": false,
+  "vnode": false,
+  "ins_w": 5,
+  "inits": 1,
+  "block": false,
+  "block_readout": true,
+  "branches": [
+    {
+      "pool": "win",
+      "win": 4,
+      "block": true,
+      "dom_mode": "edge"
+    },
+    {
+      "pool": "win",
+      "win": 8,
+      "block": true,
+      "dom_mode": "edge"
+    }
+  ],
+  "aux": 0.0,
+  "stride": null,
+  "node_drop": 0.0,
+  "ema": 0.0,
+  "jitter": 0.0,
+  "init_offset": 0,
+  "blk_ch": [
+    "s238"
+  ],
+  "pos_emb": true,
+  "edge_upd": false,
+  "seed": 0,
+  "rep": "rep3",
+  "name": "pnb4_8"
+}

@@ -1,0 +1,12 @@
+s0 baseline:contact: -m chromatin2disease.compare experiments/interpretable/runs/interp_s0 runs/baseline:contact
+  test trace AUC  A 0.681  B 0.701  A - B -0.020 (95% CI -0.038 to -0.004)
+s1 baseline:contact: -m chromatin2disease.compare experiments/interpretable/runs/interp_s1 runs/baseline_s1:contact
+  test trace AUC  A 0.662  B 0.692  A - B -0.031 (95% CI -0.049 to -0.014)
+s2 baseline:contact: -m chromatin2disease.compare experiments/interpretable/runs/interp_s2 runs/baseline_s2:contact
+  test trace AUC  A 0.658  B 0.693  A - B -0.035 (95% CI -0.053 to -0.018)
+s3 baseline:contact: -m chromatin2disease.compare experiments/interpretable/runs/interp_s3 runs/baseline_s3:contact
+  test trace AUC  A 0.695  B 0.707  A - B -0.012 (95% CI -0.029 to +0.005)
+s4 baseline:contact: -m chromatin2disease.compare experiments/interpretable/runs/interp_s4 runs/baseline_s4:contact
+  test trace AUC  A 0.684  B 0.700  A - B -0.016 (95% CI -0.032 to +0.001)
+rep3 baseline:contact: -m chromatin2disease.compare experiments/interpretable/runs/interp_rep3 runs/baseline_rep3:contact
+  test trace AUC  A 0.590  B 0.598  A - B -0.008 (95% CI -0.029 to +0.014)

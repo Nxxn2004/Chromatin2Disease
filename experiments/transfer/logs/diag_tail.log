@@ -1,0 +1,12 @@
+domain rep1 vs rest: soft-contact LR AUC 0.685, Rg alone AUC 0.419
+domain rep2 vs rest: soft-contact LR AUC 0.688, Rg alone AUC 0.597
+domain rep3 vs rest: soft-contact LR AUC 0.768, Rg alone AUC 0.502
+train rep1: rep1 0.731  rep2 0.619  rep3 0.596   (diag = 5-fold CV)
+train rep2: rep1 0.650  rep2 0.651  rep3 0.573   (diag = 5-fold CV)
+train rep3: rep1 0.592  rep2 0.598  rep3 0.599   (diag = 5-fold CV)
+  rep1->rep2_selfstd: 0.623
+  rep1->rep3_selfstd: 0.588
+  rep2->rep1_selfstd: 0.651
+  rep2->rep3_selfstd: 0.597
+  rep3->rep1_selfstd: 0.601
+  rep3->rep2_selfstd: 0.607

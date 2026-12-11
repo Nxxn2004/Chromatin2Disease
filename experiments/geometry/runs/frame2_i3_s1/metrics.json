@@ -1,0 +1,52 @@
+{
+  "members": [
+    "runs/frame2_s1",
+    "runs/frame2_init1_s1",
+    "runs/frame2_init2_s1"
+  ],
+  "train": {
+    "trace_auc": 0.7729201502365546,
+    "bag10_auc": 0.9825254505468259,
+    "bag10_correct": 581,
+    "bag10_total": 634,
+    "bag50_auc": 1.0,
+    "bag50_correct": 122,
+    "bag50_total": 124
+  },
+  "train_inits": 2,
+  "val": {
+    "trace_auc": 0.6999242593005124,
+    "bag10_auc": 0.9405917159763314,
+    "bag10_correct": 114,
+    "bag10_total": 130,
+    "bag50_auc": 0.9861111111111112,
+    "bag50_correct": 23,
+    "bag50_total": 24
+  },
+  "test": {
+    "trace_auc": 0.6830781970521125,
+    "bag10_auc": 0.9230769230769231,
+    "bag10_correct": 110,
+    "bag10_total": 130,
+    "bag50_auc": 1.0,
+    "bag50_correct": 23,
+    "bag50_total": 24
+  },
+  "per_init": [
+    {
+      "train": 0.7824083903165664,
+      "val": 0.6941300957897082,
+      "test": 0.6756140674160371
+    },
+    {
+      "train": 0.7832554030310847,
+      "val": 0.6928981955892181,
+      "test": 0.6806189699455603
+    },
+    {
+      "train": 0.7433814516306536,
+      "val": 0.6862708843840499,
+      "test": 0.6700427009183996
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "test_replicate": null,
+  "min_loci": 37,
+  "contact_nm": 238.0,
+  "conv": "gat",
+  "layers": 3,
+  "hidden": 64,
+  "norm": "none",
+  "residual": false,
+  "act": "elu",
+  "attn_leaky": true,
+  "rotate": false,
+  "segment_info": true,
+  "dropout": 0.2,
+  "epochs": 60,
+  "patience": 12,
+  "batch_size": 10,
+  "lr": 0.001,
+  "seed": 2,
+  "out": "runs/gat_norot_s2"
+}

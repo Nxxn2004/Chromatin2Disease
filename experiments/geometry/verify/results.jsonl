@@ -1,0 +1,8 @@
+{"tag": "frame2_init0", "seed": 3, "minutes": 2.7, "train": 0.793, "val": 0.6977, "test": 0.7341, "best_epochs": [10]}
+{"tag": "frame2_init0", "seed": 0, "minutes": 2.8, "train": 0.8378, "val": 0.7185, "test": 0.6804, "best_epochs": [11]}
+{"tag": "frame2_init1", "seed": 3, "minutes": 2.4, "train": 0.7849, "val": 0.6955, "test": 0.7195, "best_epochs": [9]}
+{"tag": "frame2_init1", "seed": 0, "minutes": 2.4, "train": 0.7929, "val": 0.7094, "test": 0.6918, "best_epochs": [9]}
+{"tag": "frame2_init2", "seed": 3, "minutes": 2.6, "train": 0.7894, "val": 0.6961, "test": 0.7213, "best_epochs": [9]}
+{"tag": "frame2_i3", "seed": 3, "combined": true, "train": 0.8025, "val": 0.707, "test": 0.7358}
+{"tag": "frame2_init2", "seed": 0, "minutes": 2.7, "train": 0.7933, "val": 0.7105, "test": 0.6915, "best_epochs": [10]}
+{"tag": "frame2_i3", "seed": 0, "combined": true, "train": 0.827, "val": 0.7265, "test": 0.6984}
