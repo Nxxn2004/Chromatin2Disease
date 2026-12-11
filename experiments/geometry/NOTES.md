@@ -60,12 +60,12 @@ data, not how much geometry the layer sees.
 ## Reproduce
 
 ```bash
-PY=/Users/worrawat/.miniconda3/envs/chromatin2disease/bin/python; export OMP_NUM_THREADS=1
+PY="${PY:-python}"; export OMP_NUM_THREADS=1
 for s in 0 1 2 3 4; do
-  $PY experiments/geometry/run.py --config frame2 --seed $s                  # init 0 -> runs/frame2_s$s
-  $PY experiments/geometry/run.py --config frame2 --seed $s --only-init 1    # -> runs/frame2_init1_s$s
-  $PY experiments/geometry/run.py --config frame2 --seed $s --only-init 2
-  $PY experiments/geometry/combine.py --config frame2 --seed $s --k 3        # -> runs/frame2_i3_s$s
+  "$PY" experiments/geometry/run.py --config frame2 --seed $s                  # init 0 -> runs/frame2_s$s
+  "$PY" experiments/geometry/run.py --config frame2 --seed $s --only-init 1    # -> runs/frame2_init1_s$s
+  "$PY" experiments/geometry/run.py --config frame2 --seed $s --only-init 2
+  "$PY" experiments/geometry/combine.py --config frame2 --seed $s --k 3        # -> runs/frame2_i3_s$s
 done
 bash experiments/geometry/finalize.sh frame2_i3     # paired bootstrap vs contact LR
 # (equivalently: run.py --config frame2 --seed $s --inits 3, sequential)

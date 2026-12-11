@@ -41,10 +41,10 @@ Seed 4 overfit more (train 0.859, best epoch 23, val 0.740 but test 0.685). Held
 It is one of the five members of the final GNN ensemble (experiments/final).
 
 ## Reproduce (from the repo root; OMP_NUM_THREADS=1, ~10 min/run on an idle core)
-    PY=/Users/worrawat/.miniconda3/envs/chromatin2disease/bin/python
-    for s in 0 1 2 3 4; do $PY experiments/pretrain/finetune.py --seed $s --name augdrop3_tta8 --aug-drop 0.3 --tta 8 --save; done
+    PY="${PY:-python}"
+    for s in 0 1 2 3 4; do "$PY" experiments/pretrain/finetune.py --seed $s --name augdrop3_tta8 --aug-drop 0.3 --tta 8 --save; done
     bash experiments/pretrain/post.sh augdrop3_tta8      # paired bootstrap vs contact LR -> logs/post_augdrop3_tta8.log
-    $PY experiments/pretrain/summarize.py                # table of results.jsonl
+    "$PY" experiments/pretrain/summarize.py                # table of results.jsonl
 Runs are deterministic on CPU.
 
 ## Files

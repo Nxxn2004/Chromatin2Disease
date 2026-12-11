@@ -80,12 +80,12 @@ The s0 run dir was exported from the cached dev run (`export_cached.py`). A re-r
 
 ```bash
 cd experiments/hierarchy
-PY=/Users/worrawat/.miniconda3/envs/chromatin2disease/bin/python; export OMP_NUM_THREADS=1
-for s in 0 1 2 3 4; do $PY run.py --config pnb4_8 --seed $s --save; done          # -> runs/pnb4_8_s$s
-for r in rep1 rep2 rep3; do $PY run.py --config pnb4_8 --seed 0 --rep $r --save; done   # -> runs/pnb4_8_$r
+PY="${PY:-python}"; export OMP_NUM_THREADS=1
+for s in 0 1 2 3 4; do "$PY" run.py --config pnb4_8 --seed $s --save; done          # -> runs/pnb4_8_s$s
+for r in rep1 rep2 rep3; do "$PY" run.py --config pnb4_8 --seed 0 --rep $r --save; done   # -> runs/pnb4_8_$r
 bash post.sh pnb4_8                     # paired bootstrap vs contact LR + ens3h -> logs/post_pnb4_8.txt
-$PY summarize.py                        # table of results.jsonl
-# ablation: $PY run.py --config pnb4_8 --seed 0 --name abl_x --hp '{"dom_layers": 0}'   (see experiments/final/jobs.txt)
+"$PY" summarize.py                        # table of results.jsonl
+# ablation: "$PY" run.py --config pnb4_8 --seed 0 --name abl_x --hp '{"dom_layers": 0}'   (see experiments/final/jobs.txt)
 ```
 Every run appends to `results.jsonl` and saves its raw logits to `cache/preds/<name>_<tag>.npz`. Note: before
 2026-12-09, `--rep` always tagged its outputs `rep3`. It now uses the replicate name, so the rep1 and rep2 runs land

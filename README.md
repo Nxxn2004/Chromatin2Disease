@@ -145,6 +145,8 @@ scored once.
 
 ## Usage
 
+Experiment shell scripts use `python` from the active environment. To choose another interpreter, set `PY` to its executable path before running a script.
+
 ```bash
 python -m chromatin2disease.baseline --out runs/baseline        # distance, contact and mask logistic regressions
 python -m chromatin2disease.train --out runs/gat                # 3-layer GAT (defaults)

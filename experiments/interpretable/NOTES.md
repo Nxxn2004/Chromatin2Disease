@@ -12,12 +12,12 @@ at a time), `summarize.py` (table, `results.json`, paired bootstraps in `compare
 ## Reproduce
 
 ```bash
-PY=/Users/worrawat/.miniconda3/envs/chromatin2disease/bin/python
+PY="${PY:-python}"
 export OMP_NUM_THREADS=1
-$PY experiments/interpretable/run.py --split s0            # s0..s4 = split seed; rep1 / rep2 / rep3 = that replicate held out (seed 0)
+"$PY" experiments/interpretable/run.py --split s0            # s0..s4 = split seed; rep1 / rep2 / rep3 = that replicate held out (seed 0)
 bash experiments/interpretable/run_all.sh                  # every split, one after another; finished splits are skipped
-$PY experiments/interpretable/run.py --split s0 --stop bag10 --tag bag10stop   # the original stop metric (bag-10 AUC on val)
-$PY experiments/interpretable/summarize.py                 # table + chromatin2disease.compare against runs/
+"$PY" experiments/interpretable/run.py --split s0 --stop bag10 --tag bag10stop   # the original stop metric (bag-10 AUC on val)
+"$PY" experiments/interpretable/summarize.py                 # table + chromatin2disease.compare against runs/
 ```
 
 The runs are deterministic on CPU. A split takes 15 to 35 minutes on the shared laptop, depending on load. MPS was not used, because the

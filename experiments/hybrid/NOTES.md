@@ -50,11 +50,11 @@ seeds 1, 2). It is one of the five members of the final GNN ensemble (experiment
 
 ```
 cd experiments/hybrid
-PY=/Users/worrawat/.miniconda3/envs/chromatin2disease/bin/python; export OMP_NUM_THREADS=1
-$PY prep.py 0 1 2 3 4                       # caches: geo features + contact LR + out-of-fold offsets
-for s in 0 1 2 3 4; do $PY hybrid.py --name resid_sage_x5 --seed $s --conv sage --inits 5; done
+PY="${PY:-python}"; export OMP_NUM_THREADS=1
+"$PY" prep.py 0 1 2 3 4                       # caches: geo features + contact LR + out-of-fold offsets
+for s in 0 1 2 3 4; do "$PY" hybrid.py --name resid_sage_x5 --seed $s --conv sage --inits 5; done
 bash finalize.sh resid_sage_x5              # paired bootstrap vs contact LR -> logs/finalize.log
-$PY summarize.py                            # table of results.jsonl
+"$PY" summarize.py                            # table of results.jsonl
 ```
 
 Files: hybrid.py (model), common.py (data, soft contacts, cross-fitted LR), runs/resid_sage_x5_<split>/

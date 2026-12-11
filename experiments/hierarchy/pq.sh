@@ -3,7 +3,7 @@
 # One job per line: "config|seed|hp-json|name|extra-args". Workers pull lines in order (mkdir lock).
 # Worker 2+ only starts a job while the 1-minute load average is below 8 (shared 8-core laptop).
 export OMP_NUM_THREADS=1
-PY=/Users/worrawat/.miniconda3/envs/chromatin2disease/bin/python
+PY="${PY:-python}"
 cd "$(dirname "$0")"
 JOBS="$1"; NW="${2:-2}"
 STATE="logs/.pq_$(basename "$JOBS")"; echo 0 > "$STATE.idx"
@@ -26,7 +26,7 @@ worker() {
     args=(--config "$cfg" --seed "$seed" --name "$n")
     [ -n "$hp" ] && args+=(--hp "$hp")
     [ -n "$extra" ] && args+=($extra)
-    $PY run.py "${args[@]}" > "logs/${n}_${tag}.log" 2>&1
+    "$PY" run.py "${args[@]}" > "logs/${n}_${tag}.log" 2>&1
     grep RESULT "logs/${n}_${tag}.log" || echo "FAILED $n $tag"
   done
 }

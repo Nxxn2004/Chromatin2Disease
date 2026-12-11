@@ -3,7 +3,7 @@
 #   bash experiments/final/queue.sh experiments/final/jobs.txt 3
 cd "$(dirname "$0")/../.."
 export OMP_NUM_THREADS=1
-export PY=/Users/worrawat/.miniconda3/envs/chromatin2disease/bin/python
+export PY="${PY:-python}"
 J=$(mktemp -d)
 n=0
 grep -v '^#' "$1" | grep -v '^$' | while IFS= read -r line; do n=$((n+1)); printf '%s\n' "$line" > "$J/$(printf %03d $n).sh"; done
