@@ -158,7 +158,7 @@ python -m chromatin2disease.ensemble experiments/hierarchy/runs/pnb4_8_s0 experi
     experiments/geometry/runs/frame2_i3_s0 experiments/pretrain/runs/augdrop3_tta8_s0 runs/pair --out runs/ensemble5
 python -m chromatin2disease.compare runs/hier runs/baseline:contact          # paired bootstrap of the test AUC gap
 python -m chromatin2disease.interpret runs/gat                  # readout attention per segment (GNN runs)
-pytest -q tests
+python -m pytest -q tests
 ```
 
 Every training command accepts `--seed` (it sets the split and the weights) and `--test-replicate`.
