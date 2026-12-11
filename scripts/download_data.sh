@@ -19,8 +19,6 @@ case "${TARGET}" in
   *) echo "usage: $0 [ctcf]" >&2; exit 2 ;;
 esac
 
-command -v aws >/dev/null || { echo "aws CLI not found; install it first (https://aws.amazon.com/cli/)" >&2; exit 1; }
-
 md5_of() {
   if command -v md5sum >/dev/null; then md5sum "$1" | awk '{print $1}'; else md5 -q "$1"; fi
 }
@@ -39,6 +37,10 @@ for task in "${TASKS[@]}"; do
     if [[ -f "${dest}" && "$(md5_of "${dest}")" == "${md5}" ]]; then
       echo "ok (cached)  ${task}: ${rel}"
       continue
+    fi
+    if ! command -v aws >/dev/null; then
+      echo "${dest} is missing or failed its checksum. Install the AWS CLI to download it: https://aws.amazon.com/cli/" >&2
+      exit 1
     fi
     aws s3 cp --no-sign-request --only-show-errors "${s3_key}" "${dest}"
     got="$(md5_of "${dest}")"

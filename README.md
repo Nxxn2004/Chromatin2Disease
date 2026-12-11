@@ -21,11 +21,12 @@ imaged spot per row: its trace, its xyz and its genomic interval.
 
 ```bash
 conda env create -f environment.yml && conda activate chromatin2disease
-bash scripts/download_data.sh          # public 4DN S3 bucket, md5-checked, no AWS account needed
 ```
 
-Files land in `data/<replicate>_<condition>.csv` (for example `data/rep1_untreated.csv`), and
-`metadata/ctcf_manifest.tsv` lists one row per 4DN file. The pipeline reads the six chr6 core tables:
+All six chr6 CSVs are included in `data/`, so you can run the pipeline without downloading data or installing the AWS CLI.
+**Optional:** Run `bash scripts/download_data.sh` to verify the files against `metadata/ctcf_manifest.tsv`.
+The script requires the AWS CLI only when it needs to download a missing file or replace one that fails its checksum.
+Downloads use the public 4DN S3 bucket and do not require an AWS account.
 
 | replicate | untreated (experiment / file) | auxin (experiment / file) |
 |---|---|---|
